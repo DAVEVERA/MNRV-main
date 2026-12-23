@@ -3,6 +3,12 @@
    Uses only the Win98 palette already declared in css/style.css.
    ============================================ */
 
+.lava-window.hidden,
+.lava-notes-window.hidden,
+.lava-appointment-window.hidden {
+  display: none;
+}
+
 .lava-window-body {
   display: flex;
   flex-direction: column;

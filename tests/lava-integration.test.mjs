@@ -253,3 +253,10 @@ test('the browser client reads the field names the session endpoint actually ret
     );
   }
 });
+
+
+test('css/lava.css hides closed LAVA windows even without css/style.css', () => {
+  assert.match(lavaCss, /\.lava-window\.hidden[\s\S]*?display:\s*none;/);
+  assert.match(lavaCss, /\.lava-notes-window\.hidden[\s\S]*?display:\s*none;/);
+  assert.match(lavaCss, /\.lava-appointment-window\.hidden[\s\S]*?display:\s*none;/);
+});
