@@ -212,7 +212,7 @@
 
       <section id="winver-window" class="win-window win-dialog hidden winver-window" data-no-taskbar="true" aria-label="Info over MNRV 95">
         ${titlebar('Info over MNRV 95', '', 'close-only')}
-        <div class="winver-body"><img src="assets/img/MNRV_LOGO.png" alt="MNRV"><div><h2>Microsoft MNRV 95</h2><p>Versie 4.00.950 MNRV</p><p>Deze retro-omgeving is geregistreerd op naam van:</p><p><strong>Bezoeker van MNRV</strong></p><p>64.0 MB RAM</p></div></div>
+        <div class="winver-body"><img src="assets/img/MNRV_logos/seasonal/christmas_logo-transparent.webp" alt="MNRV"><div><h2>Microsoft MNRV 95</h2><p>Versie 4.00.950 MNRV</p><p>Deze retro-omgeving is geregistreerd op naam van:</p><p><strong>Bezoeker van MNRV</strong></p><p>64.0 MB RAM</p></div></div>
         <div class="retro-dialog-actions"><button class="win-btn win-btn-default close-dialog-button" type="button">OK</button></div>
       </section>
 

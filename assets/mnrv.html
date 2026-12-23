@@ -136,10 +136,10 @@
 
   .nav-logo img {
     display: block;
-    width: 100px;
-    height: 100px;
+    width: clamp(112px, 10.5vw, 196px);
+    height: clamp(112px, 10.5vw, 196px);
     object-fit: contain;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
     transition: transform 0.2s ease, filter 0.2s ease;
   }
 
@@ -169,7 +169,7 @@
     min-height: 100vh;
     display: flex;
     align-items: center;
-    padding: 140px 48px 100px;
+    padding: clamp(168px, 14vw, 240px) 48px 100px;
     position: relative;
     overflow: hidden;
   }
@@ -989,9 +989,9 @@
 
   .footer-logo img {
     display: block;
-    width: 76px;
+    width: 92px;
     height: auto;
-    opacity: 0.72;
+    opacity: 0.94;
   }
 
   .footer-brand-copy {
@@ -1124,7 +1124,8 @@
   /* RESPONSIVE */
   @media (max-width: 900px) {
     body > nav { padding: 18px 24px; }
-    .hero { padding: 110px 20px 60px; }
+    .nav-logo img { width: 84px; height: 84px; }
+    .hero { padding: 120px 20px 60px; }
     .diensten, .contact { padding: 80px 24px; }
     .diensten-grid { grid-template-columns: 1fr; }
     .form-row { grid-template-columns: 1fr; }
@@ -1167,7 +1168,7 @@
   @media (max-width: 560px) {
     body > nav { gap: 12px; }
     .nav-logo { flex: 0 0 auto; }
-    .nav-logo img { width: 40px; height: 40px; }
+    .nav-logo img { width: 56px; height: 56px; }
     .nav-cta { padding: 10px 14px; font-size: 11px; white-space: nowrap; }
     .hero { padding: 96px 16px 48px; }
     .hero-inner { grid-template-columns: 1fr 0.85fr; gap: 8px; }
@@ -1363,7 +1364,7 @@
 
 <nav>
   <a href="#" class="nav-logo" aria-label="MNRV">
-    <img src="img/MNRV_LOGO-320.png" alt="MNRV">
+    <img src="img/MNRV_logos/seasonal/christmas_logo-transparent.webp" alt="MNRV">
   </a>
   <a href="#contact" class="nav-cta">Start project</a>
 </nav>
@@ -1616,7 +1617,7 @@
   <div class="footer-main">
     <div class="footer-brand">
       <a class="footer-logo" href="/assets/mnrv.html" aria-label="MNRV home">
-        <img src="img/MNRV_LOGO-320.png" alt="MNRV" width="76" height="76">
+        <img src="img/MNRV_logos/seasonal/christmas_logo-transparent.webp" alt="MNRV" width="92" height="92">
       </a>
       <p class="footer-brand-copy">MNRV verbindt digitale strategie, webdevelopment, e-commerce en toegepaste AI. Van eerste architectuur tot migratie, integratie en doorontwikkeling.</p>
       <div class="footer-socials" aria-label="Social media">

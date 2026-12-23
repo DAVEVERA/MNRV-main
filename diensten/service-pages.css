@@ -77,8 +77,8 @@ a {
 }
 
 .site-nav__logo img {
-  width: 58px;
-  height: 58px;
+  width: clamp(64px, 5.5vw, 104px);
+  height: clamp(64px, 5.5vw, 104px);
   object-fit: contain;
 }
 

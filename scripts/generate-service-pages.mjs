@@ -378,7 +378,7 @@ function navigation() {
   <a class="skip-link" href="#main-content">Ga naar de hoofdinhoud</a>
   <nav class="site-nav" aria-label="Hoofdnavigatie">
     <a class="site-nav__logo" href="/assets/mnrv.html" aria-label="MNRV moderne site">
-      <img src="/assets/img/MNRV_LOGO-320.png" alt="MNRV" width="58" height="58">
+      <img src="/assets/img/MNRV_logos/seasonal/christmas_logo-transparent.webp" alt="MNRV" width="104" height="104">
     </a>
     <div class="site-nav__links">
       <a href="/diensten/">Diensten</a>
@@ -396,7 +396,7 @@ function footer() {
   <footer class="site-footer">
     <div class="site-footer__inner">
       <div class="footer-brand">
-        <img src="/assets/img/MNRV_LOGO-320.png" alt="MNRV" width="76" height="76" loading="lazy">
+        <img src="/assets/img/MNRV_logos/seasonal/christmas_logo-transparent.webp" alt="MNRV" width="88" height="88" loading="lazy">
         <p>MNRV verbindt strategie, operations, design, development en AI. We bouwen websites, commerceplatformen, software-integraties en AI-systemen die aantoonbaar werk uit handen nemen.</p>
       </div>
       <nav class="footer-column" aria-label="Diensten">
