@@ -382,8 +382,6 @@ function navigation() {
     </a>
     <div class="site-nav__links">
       <a href="/diensten/">Diensten</a>
-      <a href="/assets/mnrv.html#ontdek">Werk</a>
-      <a href="/assets/mnrv.html#over">Over MNRV</a>
     </div>
     <a class="site-nav__cta" href="/assets/mnrv.html#contact">Start een project</a>
   </nav>`;
@@ -411,8 +409,6 @@ function footer() {
         <h2>MNRV</h2>
         <ul>
           <li><a href="/assets/mnrv.html">Moderne site</a></li>
-          <li><a href="/assets/mnrv.html#ontdek">Uitgelicht werk</a></li>
-          <li><a href="/assets/mnrv.html#over">Over MNRV</a></li>
           <li><a href="/portfolio.html">Portfolio</a></li>
           <li><a href="/contact.html">Contact</a></li>
         </ul>

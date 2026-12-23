@@ -1222,235 +1222,6 @@
   .hero-ctas { animation: fadeUp 0.7s 0.3s ease both; }
 
 
-  /* OVER */
-  .over {
-    padding: 100px 48px 120px;
-    position: relative;
-    isolation: isolate;
-    color: #fff;
-  }
-  .over::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(
-        to bottom,
-        rgba(198,188,175,0) 0%,
-        rgba(8,12,18,0.78) 13%,
-        rgba(14,22,32,0.9) 50%,
-        rgba(10,16,24,0.82) 86%,
-        rgba(10,16,24,0) 100%
-      ),
-      linear-gradient(165deg,
-        rgba(8,12,18,0.82) 0%,
-        rgba(14,22,32,0.88) 40%,
-        rgba(10,16,24,0.84) 100%);
-    pointer-events: none;
-  }
-
-  /* HERO */
-  .over-hero {
-    display: grid;
-    grid-template-columns: 1fr 300px;
-    gap: 64px;
-    align-items: start;
-    margin-bottom: 88px;
-  }
-  .over-hero-text .section-eyebrow { color: rgba(255,255,255,0.38); }
-  .over-headline {
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(26px, 3.2vw, 48px);
-    font-weight: 800;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
-    color: #fff;
-    margin: 8px 0 22px;
-  }
-  .over-hero-lead {
-    font-size: 16px;
-    line-height: 1.78;
-    color: rgba(255,255,255,0.58);
-    font-weight: 300;
-    margin: 0 0 16px;
-  }
-  .over-hero-body {
-    font-size: 15px;
-    line-height: 1.78;
-    color: rgba(255,255,255,0.38);
-    font-weight: 300;
-    margin: 0;
-  }
-  .over-hero-image img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  /* TEAM — editorial rows */
-  .over-team { margin-bottom: 72px; }
-  .over-section-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #FFB162;
-    margin: 0;
-    padding-bottom: 24px;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
-  }
-  .over-team-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-  .over-person {
-    padding: 40px 48px 40px 0;
-  }
-  .over-team-row .over-person:last-child {
-    padding: 40px 0 40px 48px;
-    border-left: 1px solid rgba(255,255,255,0.06);
-  }
-  .over-person-role {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: #FFB162;
-    margin: 0 0 10px;
-  }
-  .over-person-name {
-    font-family: 'Poppins', sans-serif;
-    font-size: 30px;
-    font-weight: 800;
-    color: #fff;
-    margin: 0 0 14px;
-    line-height: 1.0;
-    letter-spacing: -0.01em;
-  }
-  .over-team-secondary .over-person-name { font-size: 22px; }
-  .over-person-desc {
-    font-size: 14px;
-    line-height: 1.72;
-    color: rgba(255,255,255,0.48);
-    font-weight: 300;
-    margin: 0;
-  }
-  .over-person-strength {
-    margin-top: 16px;
-    font-size: 13px;
-    line-height: 1.65;
-    color: rgba(255,255,255,0.28);
-    font-style: italic;
-    font-weight: 300;
-  }
-  .over-team-secondary .over-person-strength { display: none; }
-
-  /* BUILDS */
-  .over-builds {
-    margin-bottom: 72px;
-    padding-top: 52px;
-    border-top: 1px solid rgba(255,255,255,0.07);
-  }
-  .over-builds-heading {
-    font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    font-weight: 800;
-    color: #fff;
-    margin: 0 0 6px;
-    letter-spacing: -0.01em;
-  }
-  .over-builds-sub {
-    font-size: 14px;
-    color: rgba(255,255,255,0.35);
-    font-weight: 300;
-    margin: 0 0 28px;
-  }
-  .over-builds-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .over-builds-tags li {
-    font-size: 13px;
-    color: rgba(255,255,255,0.58);
-    font-weight: 400;
-    padding: 8px 18px;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 999px;
-    transition: border-color 0.18s, color 0.18s;
-    cursor: default;
-  }
-  .over-builds-tags li:hover {
-    border-color: rgba(255,177,98,0.4);
-    color: #FFB162;
-  }
-
-  /* AI GOVERNANCE */
-  .over-ai-gov {
-    max-width: 680px;
-    margin-bottom: 72px;
-    padding-top: 52px;
-    border-top: 1px solid rgba(255,255,255,0.07);
-  }
-  .over-ai-gov-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--blue);
-    margin: 0 0 12px;
-  }
-  .over-ai-gov-heading {
-    font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    font-weight: 800;
-    color: #fff;
-    margin: 0 0 20px;
-    letter-spacing: -0.01em;
-  }
-  .over-ai-gov p {
-    font-size: 15px;
-    line-height: 1.78;
-    color: rgba(255,255,255,0.5);
-    font-weight: 300;
-    margin: 0 0 14px;
-  }
-  .over-ai-gov p:last-child { margin-bottom: 0; }
-  .over-ai-gov strong { color: rgba(255,255,255,0.78); font-weight: 500; }
-  .over-ai-why-heading {
-    font-family: 'Poppins', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.75);
-    margin: 28px 0 10px;
-  }
-
-  /* CLOSING */
-  .over-closing {
-    padding-top: 52px;
-    border-top: 1px solid rgba(255,255,255,0.07);
-  }
-  .over-closing p {
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(20px, 2.8vw, 36px);
-    font-weight: 800;
-    color: rgba(255,255,255,0.6);
-    margin: 0 0 8px;
-    letter-spacing: -0.01em;
-  }
-  .over-closing small {
-    font-size: 11px;
-    color: rgba(255,255,255,0.22);
-    font-weight: 400;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
   .shift-text { color: var(--scroll-text-color, var(--abyss)); transition: color 0.3s ease; }
 
   body {
@@ -1469,22 +1240,6 @@
   body .contact-info a {
     color: var(--scroll-text-color);
     transition: color 0.3s ease;
-  }
-
-  @media (max-width: 900px) {
-    .over { padding: 72px 24px 96px; }
-    .over-hero { grid-template-columns: 1fr; gap: 32px; }
-    .over-hero-image { max-width: 320px; }
-    .over-team-row { grid-template-columns: 1fr; }
-    .over-person { padding: 32px 0; }
-    .over-team-row .over-person:last-child { padding: 32px 0; border-left: none; border-top: 1px solid rgba(255,255,255,0.05); }
-  }
-  @media (max-width: 560px) {
-    .over { padding: 56px 16px 72px; }
-    .over-headline { font-size: clamp(22px, 7vw, 36px); }
-    .over-person-name { font-size: 24px; }
-    .over-hero-image { max-width: 100%; }
-    .over-builds-tags li { font-size: 12px; padding: 7px 14px; }
   }
 
   /* MODAL */
@@ -1592,14 +1347,12 @@
   }
   .modal-blocked.visible { display: flex; }
 </style>
-  <link rel="stylesheet" href="portfolio-monitors.css?v=20261101-section1">
   <!-- Cloudflare Turnstile. Public by design. LAVA cannot start a
        conversation until this holds the real site key: /api/lava/session
        answers 403 bot_check_failed without a token. -->
   <meta name="turnstile-site-key" content="0x4AAAAAAGNdTUyFN117yOd1">
   <link rel="stylesheet" href="/css/lava.css">
   <link rel="stylesheet" href="../components/cookie-banner.css">
-  <script src="portfolio-monitors.js?v=20261101-hero" defer></script>
   <script type="module" src="/js/lava/index.mjs"></script>
   <script src="../components/cookie-banner.js" defer></script>
   <!-- TrustBox script -->
@@ -1700,7 +1453,6 @@
       <div class="hero-ctas">
         <button type="button" id="lava-start-hero" class="btn-primary" data-lava-start>Start een project</button>
         <a class="lava-type-link" href="../intakeformulier.html">Liever typen? Vul het formulier in</a>
-        <a href="#werk" class="btn-secondary">Bekijk werk</a>
       </div>
       <div class="logo-marquee" aria-label="Opdrachtgevers">
         <div class="logo-marquee-track">
@@ -1730,83 +1482,6 @@
         <img src="img/davelizard.webp" alt="" class="hero-portret-lizard" aria-hidden="true">
         <img src="img/mutant.webp" alt="" class="hero-portret-mutant" aria-hidden="true">
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- INTERACTIEVE MONITORWAND -->
-<section class="monitor-portfolio" id="werk" aria-labelledby="werk-title">
-  <div class="monitor-portfolio__intro">
-    <p class="monitor-portfolio__eyebrow">Geselecteerd werk</p>
-    <h2 class="monitor-portfolio__title" id="werk-title">Acht projecten. Eén interactieve wand.</h2>
-    <p class="monitor-portfolio__lead">Klik op een scherm om het project van dichtbij te bekijken.</p>
-  </div>
-
-  <div class="monitor-wall-viewport">
-    <div class="monitor-wall-stage">
-      <div class="monitor-wall-scene">
-        <img class="monitor-wall-hardware" src="img/portfolio/monitor-wall.webp" width="1681" height="936" alt="Acht retrocomputers met elk een interactief projectscherm" fetchpriority="high">
-
-        <button class="monitor-screen" type="button" data-project="fainl" data-title="FAINL" data-live-url="https://fainl.com" data-external-url="https://fainl.com" data-embed="false" style="--x: 19.10%; --y: 18.85%; --w: 12.65%; --h: 16.95%;">
-          <img src="img/portfolio/previews/fainl.png" alt="">
-          <span class="monitor-screen__label">FAINL</span>
-          <span class="sr-only">Bekijk FAINL</span>
-        </button>
-
-        <button class="monitor-screen" type="button" data-project="mrsvision" data-title="MRSVision" data-live-url="https://mrj526-635857755618.europe-west4.run.app/" data-external-url="https://mrsvision.nl" style="--x: 38.15%; --y: 12.25%; --w: 11.00%; --h: 13.55%;">
-          <img src="img/portfolio/previews/mrsvision.png" alt="">
-          <span class="monitor-screen__label">MRSVision</span>
-          <span class="sr-only">Bekijk MRSVision</span>
-        </button>
-
-        <button class="monitor-screen" type="button" data-project="windofy" data-title="Windofy" data-live-url="https://windofy.com" data-external-url="https://windofy.com" style="--x: 53.15%; --y: 20.55%; --w: 9.20%; --h: 12.85%;">
-          <img src="img/portfolio/previews/windofy.webp" alt="">
-          <span class="monitor-screen__label">Windofy</span>
-          <span class="sr-only">Bekijk Windofy</span>
-        </button>
-
-        <button class="monitor-screen" type="button" data-project="mr-jealousy" data-title="Mr. Jealousy" data-live-url="https://www.mrjealousy.com" data-external-url="https://www.mrjealousy.com" data-embed="false" style="--x: 64.95%; --y: 10.30%; --w: 11.20%; --h: 14.35%;">
-          <img src="img/portfolio/previews/mr-jealousy.png" alt="">
-          <span class="monitor-screen__label">Mr. Jealousy</span>
-          <span class="sr-only">Bekijk Mr. Jealousy</span>
-        </button>
-
-        <button class="monitor-screen" type="button" data-project="denotenman" data-title="De Notenman" data-live-url="https://denotenman.com" data-external-url="https://denotenman.com" style="--x: 79.45%; --y: 37.25%; --w: 15.85%; --h: 18.80%;">
-          <img src="img/portfolio/previews/denotenman.webp" alt="">
-          <span class="monitor-screen__label">De Notenman</span>
-          <span class="sr-only">Bekijk De Notenman</span>
-        </button>
-
-        <button class="monitor-screen" type="button" data-project="stuk-verdriet" data-title="Stuk Verdriet" data-live-url="https://www.stukverdriet.com/" data-external-url="https://www.stukverdriet.com/" data-embed="false" style="--x: 6.30%; --y: 41.90%; --w: 15.00%; --h: 17.85%;">
-          <img src="img/portfolio/previews/stuk-verdriet.jpg" alt="">
-          <span class="monitor-screen__label">Stuk Verdriet</span>
-          <span class="sr-only">Bekijk Stuk Verdriet</span>
-        </button>
-
-        <button class="monitor-screen" type="button" data-project="mnrv" data-title="MNRV" data-live-url="/assets/mnrv.html" data-external-url="https://mnrv.nl" style="--x: 39.35%; --y: 46.50%; --w: 19.40%; --h: 21.95%;">
-          <img src="img/portfolio/previews/mnrv.webp" alt="">
-          <span class="monitor-screen__label">MNRV</span>
-          <span class="sr-only">Bekijk MNRV</span>
-        </button>
-
-        <button class="monitor-screen" type="button" data-project="oostendorp" data-title="Oostendorp Automotive" data-live-url="https://www.oostendorpautomotive.nl/particulieren" data-external-url="https://www.oostendorpautomotive.nl/particulieren" data-embed="false" style="--x: 72.70%; --y: 59.95%; --w: 12.15%; --h: 13.80%;">
-          <img src="img/portfolio/previews/oostendorp.webp" alt="">
-          <span class="monitor-screen__label">Oostendorp</span>
-          <span class="sr-only">Bekijk Oostendorp Automotive</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <p class="monitor-portfolio__hint">Kies een scherm om in te zoomen</p>
-
-  <div class="monitor-focus" role="dialog" aria-modal="true" aria-labelledby="monitor-focus-title" aria-hidden="true" hidden>
-    <button class="monitor-focus__backdrop" type="button" data-monitor-close tabindex="-1" aria-label="Projectweergave sluiten"></button>
-    <div class="monitor-focus__scene-host"></div>
-    <div class="monitor-focus__toolbar">
-      <span class="monitor-focus__title" id="monitor-focus-title">Project</span>
-      <a class="monitor-focus__external" href="#" target="_blank" rel="noopener">Open website ↗</a>
-      <button class="monitor-focus__close" type="button" data-monitor-close aria-label="Projectweergave sluiten">×</button>
     </div>
   </div>
 </section>
@@ -1874,87 +1549,6 @@
     </div>
   </div>
   <a class="btn-secondary diensten-all-link" href="/diensten/">Bekijk alle diensten</a>
-</section>
-
-<!-- OVER -->
-<section class="over" id="over">
-
-  <!-- HERO: headline + team image -->
-  <div class="over-hero">
-    <div class="over-hero-text">
-      <p class="section-eyebrow">Over MNRV</p>
-      <h2 class="over-headline">De kracht van design, development en AI onder één dak.</h2>
-      <p class="over-hero-lead">MNRV is geen traditioneel bureau met lagen, schakels en trage overdrachten. Wij zijn een compact en slagvaardig team van specialisten die operations, design, development en AI samenbrengen in één geïntegreerde aanpak.</p>
-      <p class="over-hero-body">Wat ons onderscheidt, is dat we niet denken vanuit losse disciplines, maar vanuit het geheel. De beste digitale oplossingen ontstaan namelijk niet wanneer strategie, processen, design en techniek afzonderlijk van elkaar worden ontwikkeld, maar wanneer ze vanaf het begin als één ecosysteem worden ontworpen.</p>
-    </div>
-    <div class="over-hero-image">
-      <img src="img/Andrew%20Dave.webp" alt="Andrew en Dave van MNRV" loading="lazy">
-    </div>
-  </div>
-
-  <!-- TEAM -->
-  <div class="over-team">
-    <p class="over-section-label">De mensen achter MNRV</p>
-
-    <div class="over-team-row">
-      <div class="over-person">
-        <p class="over-person-role">Chef Speciale</p>
-        <h3 class="over-person-name">Andrew</h3>
-        <p class="over-person-desc">Specialist in supply chain automation, operations en customer excellence. Waar anderen complexiteit zien, ziet hij kansen om processen slimmer, sneller en beter te organiseren.</p>
-        <p class="over-person-strength">Zijn kracht ligt in het verbinden van operatie, automatisering en klantbeleving tot één samenwerkend geheel.</p>
-      </div>
-      <div class="over-person">
-        <p class="over-person-role">AI Architect &amp; Mid-Stack Developer</p>
-        <h3 class="over-person-name">Dave</h3>
-        <p class="over-person-desc">Van architectuur en softwareontwikkeling tot AI-integraties en automatisering: Dave bouwt de oplossingen die gebruikers zien én de technologie die daarachter draait.</p>
-        <p class="over-person-strength">Niet alleen op papier, maar werkend, schaalbaar en klaar voor de praktijk.</p>
-      </div>
-    </div>
-
-    <div class="over-team-row over-team-secondary">
-      <div class="over-person">
-        <p class="over-person-role">Development Partner</p>
-        <h3 class="over-person-name">Arpit</h3>
-        <p class="over-person-desc">Bij grotere projecten schakelen we graag de expertise van Arpit in — een waardevolle uitbreiding die complexe oplossingen sneller en efficiënter realiseert.</p>
-      </div>
-      <div class="over-person">
-        <p class="over-person-role">Grafisch Vormgever</p>
-        <h3 class="over-person-name">Rick</h3>
-        <p class="over-person-desc">Rick vertaalt complexe ideeën en AI-modellen naar intuïtieve interfaces. Hij maakt configurators en dashboards niet alleen slim, maar ook begrijpelijk en toegankelijk.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- WAT WE BOUWEN -->
-  <div class="over-builds">
-    <h3 class="over-builds-heading">Wat we bouwen</h3>
-    <p class="over-builds-sub">Technologie die niet achteraf wordt toegevoegd, maar vanaf de basis slim wordt geïntegreerd.</p>
-    <ul class="over-builds-tags">
-      <li>Intelligente configurators</li>
-      <li>AI-agents &amp; automatiseringen</li>
-      <li>Websites &amp; webshops</li>
-      <li>Maatwerkplatformen</li>
-      <li>Geautomatiseerde bedrijfsprocessen</li>
-      <li>Digitale ervaringen voor groei</li>
-    </ul>
-  </div>
-
-  <!-- AI GOVERNANCE -->
-  <div class="over-ai-gov">
-    <p class="over-ai-gov-label">AI Governance &amp; Private AI</p>
-    <h3 class="over-ai-gov-heading">Mens en machine in balans</h3>
-    <p>Ons werk bevindt zich op het snijvlak van mens en machine. We bouwen oplossingen die logisch voelen voor gebruikers, terwijl onder de motorkap geavanceerde technologie het zware werk doet. Geen AI om de AI — maar technologie die aantoonbaar waarde toevoegt.</p>
-    <h4 class="over-ai-why-heading">Waarom AI Governance belangrijk is</h4>
-    <p>Met de komst van de AI Act en strengere GDPR-eisen wordt het steeds belangrijker om grip te houden op data, modellen en processen. Daarom implementeren wij waar mogelijk lokale AI-oplossingen en private LLM's die draaien binnen de eigen infrastructuur van een organisatie.</p>
-    <p><strong>Faciliteren kun je leren:</strong> door de juiste technologie, processen en begeleiding samen te brengen zorgen we ervoor dat AI niet alleen voldoet aan wet- en regelgeving, maar ook daadwerkelijk waarde toevoegt voor de mensen die ermee werken.</p>
-  </div>
-
-  <!-- CLOSING -->
-  <div class="over-closing">
-    <p>Eén geïntegreerd ecosysteem.</p>
-    <small>Strategie · Operations · Design · Development · AI</small>
-  </div>
-
 </section>
 
 <!-- CONTACT -->
@@ -2052,7 +1646,6 @@
       <h2>MNRV</h2>
       <ul>
         <li><a href="/assets/mnrv.html">Home</a></li>
-        <li><a href="/assets/mnrv.html#over">Over ons</a></li>
         <li><a href="/diensten/">Alle diensten</a></li>
         <li><a href="/portfolio.html">Portfolio</a></li>
         <li><a href="/contact.html">Contact</a></li>
