@@ -151,11 +151,9 @@ const [modernHtml, vercelRaw, portfolioHtml] = await Promise.all([
   readFile(portfolioPath, 'utf8'),
 ]);
 
-test('assets/mnrv.html start-een-project CTA calls window.LAVA.start and no longer links to #contact', () => {
-  const cta = modernHtml.match(/<[^>]*id="lava-start-hero"[^>]*>/);
-  assert.ok(cta, 'the hero CTA must be identifiable');
-  assert.doesNotMatch(cta[0], /href="#contact"/, 'the hero CTA starts LAVA, it does not jump to a form');
-  assert.match(modernHtml, /data-lava-start/, 'CTAs opt in through the data attribute the client binds');
+test('assets/mnrv.html keeps the hero free of LAVA CTA buttons while binding data-lava-start in contact', () => {
+  assert.doesNotMatch(modernHtml, /id="lava-start-hero"/, 'the hero CTA was intentionally removed');
+  assert.match(modernHtml, /data-lava-start/, 'contact CTA opts in through the data attribute the client binds');
 });
 
 test("assets/mnrv.html okaay-lets-go CTA calls window.LAVA.start instead of opening the intake modal", () => {
@@ -170,9 +168,9 @@ test("assets/mnrv.html okaay-lets-go CTA calls window.LAVA.start instead of open
   );
 });
 
-test('assets/mnrv.html offers a liever-typen link to intakeformulier.html next to each CTA', () => {
+test('assets/mnrv.html offers a liever-typen link next to the contact CTA', () => {
   const links = modernHtml.match(/class="[^"]*lava-type-link[^"]*"/g) || [];
-  assert.ok(links.length >= 2, `expected a typed-route link beside each CTA, found ${links.length}`);
+  assert.equal(links.length, 1, `expected one typed-route link beside the contact CTA, found ${links.length}`);
   assert.match(modernHtml, /liever typen/i);
   // The existing modal code binds this id and still opens intakeformulier.html.
   assert.match(modernHtml, /id="open-intake-modal"/);
