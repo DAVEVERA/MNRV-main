@@ -208,6 +208,18 @@ test('a project file can be dragged into and restored from the Recycle Bin', asy
   await expect(page.locator('#recycle-list')).not.toContainText('MNRV_LEESMIJ.TXT');
 });
 
+test('Rob shortcut selects on one click and opens rob.mnrv.nl on double click', async ({ page }) => {
+  await page.route('https://rob.mnrv.nl/**', route => route.fulfill({ contentType: 'text/html', body: '<title>Robot</title>' }));
+  await openRetro(page);
+  const icon = page.locator('.desktop-icon').filter({ hasText: /^\s*Rob\s*$/ });
+  await expect(icon.locator('img')).toHaveJSProperty('complete', true);
+  await icon.click();
+  await expect(icon).toHaveClass(/selected/);
+  expect(page.url()).toContain('127.0.0.1');
+  await icon.dblclick();
+  await expect(page).toHaveURL('https://rob.mnrv.nl/');
+});
+
 test('Dial-Up Networking completes the connection sequence', async ({ page }) => {
   await openRetro(page);
   await openDesktopWindow(page, 'Inbelverbinding');
