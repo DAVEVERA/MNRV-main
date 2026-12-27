@@ -912,41 +912,6 @@ a {
   text-decoration: none;
   color: #000;
 }
-.lava-window {
-  left: 12%;
-  top: 8%;
-  width: min(900px, 86vw);
-  height: min(620px, calc(100vh - 72px));
-}
-.lava-window-body {
-  align-items: center;
-  display: flex;
-  justify-content: center;
-  padding: 24px !important;
-  overflow: hidden !important;
-  background: #c0c0c0 !important;
-}
-.lava-local-panel {
-  align-items: center;
-  background: #fff;
-  border: 2px inset #fff;
-  display: grid;
-  gap: 12px;
-  justify-items: center;
-  max-width: 420px;
-  padding: 28px;
-  text-align: center;
-}
-.lava-local-panel h2,
-.lava-local-panel p {
-  margin: 0;
-}
-.lava-modern-link {
-  color: #000;
-  display: inline-flex;
-  min-height: 30px;
-  text-decoration: none;
-}
 .mediaplayer-window {
   left: 16%;
   top: 9%;

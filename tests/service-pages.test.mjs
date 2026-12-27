@@ -82,7 +82,7 @@ test('sitemap bevat alleen de bedoelde canonieke pagina’s met actuele lastmod'
   const sitemap = read('sitemap.xml');
 
   assert.doesNotMatch(sitemap, /<priority>|<changefreq>|minesweeper/i);
-  assert.equal(count(sitemap, /<url>/g), 14);
+  assert.equal(count(sitemap, /<url>/g), 12);
 
   for (const slug of serviceSlugs) {
     assert.match(sitemap, new RegExp(`<loc>https://mnrv\\.nl/diensten/${slug}/</loc>\\s*<lastmod>2026-11-01</lastmod>`));

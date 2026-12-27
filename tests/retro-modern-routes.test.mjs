@@ -30,13 +30,13 @@ test('retro browser uses a sandboxed postMessage bridge', () => {
   assert.doesNotMatch(indexHtml, /parent\.MNRVRetroBrowser/);
 });
 
-test('reported iframe and Clippy diagnostics stay removed', () => {
+test('removed LAVA, intake form, contact form, and legacy diagnostics stay absent', () => {
   assert.doesNotMatch(indexHtml, /agent\.mute\s*\(/);
   assert.doesNotMatch(indexHtml, /omnicontent\.nl/i);
   assert.doesNotMatch(vercelConfig, /omnicontent\.nl/i);
-  assert.match(indexHtml, /id="lava-window"/);
-
-  const intakeFrame = modernHtml.match(/<iframe\s+id="intake-frame"[^>]*>/i)?.[0];
-  assert.ok(intakeFrame, 'modern intake iframe is present');
-  assert.doesNotMatch(intakeFrame, /\ssandbox=/i);
+  assert.doesNotMatch(indexHtml, /id="lava-window"|lava\.css|js\/lava|intakeformulier\.html/i);
+  assert.doesNotMatch(modernHtml, /lava\.css|js\/lava|turnstile|intake-modal|intakeformulier\.html|contact\.html/i);
+  assert.match(modernHtml, /<section\s+class="contact"\s+id="contact">/);
+  const contactSection = modernHtml.match(/<section\s+class="contact"\s+id="contact">[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.doesNotMatch(contactSection, /<button\b|<form\b/i, 'contact section has no buttons or forms');
 });

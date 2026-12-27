@@ -152,11 +152,6 @@
   }
   </script>
 
-  <!-- Cloudflare Turnstile. Public by design. LAVA cannot start a
-       conversation until this holds the real site key: /api/lava/session
-       answers 403 bot_check_failed without a token. -->
-  <meta name="turnstile-site-key" content="0x4AAAAAAGNdTUyFN117yOd1">
-  <link rel="stylesheet" href="css/lava.css">
   <link rel="stylesheet" href="components/cookie-banner.css">
   <script src="components/cookie-banner.js" defer></script>
 
@@ -198,11 +193,6 @@
        ============================================ -->
   <div class="desktop-icons">
 
-    <!-- My LAVA -->
-    <div class="desktop-icon" tabindex="0" data-window="lava-window">
-      <img class="icon-img" src="assets/icons/Computer_32x32_4.png" alt="My LAVA" draggable="false">
-      <span class="icon-label">My LAVA</span>
-    </div>
 
     <!-- Minesweeper -->
     <a class="desktop-icon" tabindex="0" data-target="minesweeper.html">
@@ -246,11 +236,6 @@
       <span class="icon-label">Portfolio</span>
     </a>
 
-    <!-- Intakeformulier -->
-    <a class="desktop-icon" tabindex="0" data-target="intakeformulier.html">
-      <img class="icon-img" src="assets/icons/FileText_32x32_4.png" alt="Intakeformulier" draggable="false">
-      <span class="icon-label">Intakeformulier</span>
-    </a>
 
     <!-- Media Player -->
     <div class="desktop-icon" tabindex="0" data-window="mediaplayer-window">
@@ -348,87 +333,6 @@
     <div class="win-statusbar">
       <span class="win-statusbar-section">assets/video/Magic_words.mp4</span>
       <span class="win-statusbar-section">MP4</span>
-    </div>
-  </div>
-
-  <!-- ============================================
-       MY LAVA WINDOW
-       ============================================ -->
-  <div id="lava-window" class="win-window hidden lava-window">
-    <div class="win-titlebar">
-      <img class="win-titlebar-icon" src="assets/icons/Computer_16x16_4.png" alt="My LAVA" draggable="false">
-      <span class="win-titlebar-title">My LAVA</span>
-      <div class="win-titlebar-buttons">
-        <button type="button" class="win-titlebar-btn min-btn" aria-label="Minimaliseren" title="Minimaliseren">_</button>
-        <button type="button" class="win-titlebar-btn max-btn" aria-label="Maximaliseren" title="Maximaliseren">&#9633;</button>
-        <button type="button" class="win-titlebar-btn close-btn" aria-label="Sluiten" title="Sluiten">X</button>
-      </div>
-    </div>
-    <div class="win-body lava-window-body">
-      <div id="lava-orb" class="lava-orb" data-state="idle" aria-hidden="true"></div>
-      <div id="lava-meter" class="lava-meter" role="presentation" aria-hidden="true"></div>
-      <p id="lava-line" class="lava-line" aria-live="polite"></p>
-      <p id="lava-status" class="lava-status" role="status">Gereed</p>
-      <div class="lava-actions">
-        <button type="button" id="lava-start" class="win-btn">Start gesprek</button>
-        <button type="button" id="lava-pause" class="win-btn">Pauzeer</button>
-        <button type="button" id="lava-end" class="win-btn">Beëindig gesprek</button>
-      </div>
-    </div>
-    <div class="win-statusbar">
-      <span class="win-statusbar-section">Gereed</span>
-      <span class="win-statusbar-section">MNRV</span>
-    </div>
-  </div>
-
-  <!-- ============================================
-       LAVA — WAT LAVA BEGRIJPT
-       ============================================ -->
-  <div id="lava-notes-window" class="win-window hidden lava-notes-window">
-    <div class="win-titlebar">
-      <img class="win-titlebar-icon" src="assets/icons/Notepad_32x32_4.png" alt="" draggable="false">
-      <span class="win-titlebar-title">Wat LAVA begrijpt</span>
-      <div class="win-titlebar-buttons">
-        <button type="button" class="win-titlebar-btn min-btn" aria-label="Minimaliseren" title="Minimaliseren">_</button>
-        <button type="button" class="win-titlebar-btn max-btn" aria-label="Maximaliseren" title="Maximaliseren">&#9633;</button>
-        <button type="button" class="win-titlebar-btn close-btn" aria-label="Sluiten" title="Sluiten">X</button>
-      </div>
-    </div>
-    <div class="win-body lava-notes-body">
-      <h3 class="lava-notes-heading">Wat LAVA begrijpt</h3>
-      <p id="lava-notes-understood" class="lava-notes-text lava-notes-empty" aria-live="polite">Nog niets genoteerd.</p>
-      <h3 class="lava-notes-heading">Open vragen</h3>
-      <p id="lava-notes-open" class="lava-notes-text lava-notes-empty" aria-live="polite">Nog niets genoteerd.</p>
-      <div class="lava-actions">
-        <button type="button" id="lava-notes-wrong" class="win-btn">Dit klopt niet</button>
-      </div>
-    </div>
-    <div class="win-statusbar">
-      <span class="win-statusbar-section">LAVA</span>
-    </div>
-  </div>
-
-  <!-- ============================================
-       LAVA — AFSPRAAK
-       ============================================ -->
-  <div id="lava-appointment-window" class="win-window hidden lava-appointment-window">
-    <div class="win-titlebar">
-      <img class="win-titlebar-icon" src="assets/icons/w2k_cd_player.ico" alt="" draggable="false">
-      <span class="win-titlebar-title">Afspraak</span>
-      <div class="win-titlebar-buttons">
-        <button type="button" class="win-titlebar-btn min-btn" aria-label="Minimaliseren" title="Minimaliseren">_</button>
-        <button type="button" class="win-titlebar-btn max-btn" aria-label="Maximaliseren" title="Maximaliseren">&#9633;</button>
-        <button type="button" class="win-titlebar-btn close-btn" aria-label="Sluiten" title="Sluiten">X</button>
-      </div>
-    </div>
-    <div class="win-body lava-appointment-body">
-      <p id="lava-appointment-label" class="lava-appointment-label"></p>
-      <div class="lava-actions">
-        <button type="button" id="lava-appointment-download" class="win-btn">Uitnodiging ophalen</button>
-      </div>
-    </div>
-    <div class="win-statusbar">
-      <span class="win-statusbar-section">MNRV</span>
     </div>
   </div>
 
@@ -592,10 +496,6 @@
       <img src="assets/icons/w98_Html_16x16_4.png" alt="" draggable="false">
       <span>Moderne route</span>
     </a>
-    <a class="start-menu-item" href="intakeformulier.html">
-      <img src="assets/icons/FileText_16x16_4.png" alt="" draggable="false">
-      <span>Intakeformulier</span>
-    </a>
     <div class="start-menu-item" id="start-mediaplayer">
       <img src="assets/icons/w98_MediaPlayer_16x16_4.png" alt="" draggable="false">
       <span>Media Player</span>
@@ -742,7 +642,6 @@
 
 <script src="js/retro-apps.js"></script>
 <script src="js/main.js"></script>
-<script type="module" src="js/lava/index.mjs"></script>
 <script>
   (function() {
     var frame;

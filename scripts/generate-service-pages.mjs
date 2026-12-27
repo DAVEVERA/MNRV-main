@@ -410,7 +410,7 @@ function footer() {
         <ul>
           <li><a href="/assets/mnrv.html">Moderne site</a></li>
           <li><a href="/portfolio.html">Portfolio</a></li>
-          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/assets/mnrv.html#contact">Contact</a></li>
         </ul>
       </nav>
       <div class="footer-column">

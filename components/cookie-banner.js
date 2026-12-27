@@ -58,7 +58,7 @@
       el.innerHTML = [
         '<div class="cb-inner cb-modern">',
         '  <p class="cb-title">Cookies</p>',
-        '  <p class="cb-body">Wij gebruiken analytische cookies om bezoekersgedrag te begrijpen en functionele cookies voor het intakeformulier. Jij bepaalt wat je toestaat.</p>',
+        '  <p class="cb-body">Wij gebruiken analytische cookies om bezoekersgedrag te begrijpen en functionele cookies voor sitevoorkeuren. Jij bepaalt wat je toestaat.</p>',
         '  <div class="cb-toggles">',
         '    <label class="cb-toggle"><input type="checkbox" id="cb-analytics" checked> <span>Analytisch</span></label>',
         '    <label class="cb-toggle"><input type="checkbox" id="cb-functional" checked> <span>Functioneel</span></label>',
@@ -78,7 +78,7 @@
         '    <p>Deze website maakt gebruik van:</p>',
         '    <ul>',
         '      <li><label><input type="checkbox" id="cb-analytics" checked> Analytische cookies</label></li>',
-        '      <li><label><input type="checkbox" id="cb-functional" checked> Functionele cookies (intakeformulier)</label></li>',
+        '      <li><label><input type="checkbox" id="cb-functional" checked> Functionele cookies</label></li>',
         '    </ul>',
         '  </div>',
         '  <div class="cb-retro-actions">',
