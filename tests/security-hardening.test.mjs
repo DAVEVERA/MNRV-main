@@ -140,3 +140,27 @@ test('api/lava/session rejects foreign Origin headers', async () => {
   assert.equal(res.json().error, 'forbidden_origin');
   assert.match(res.headers['cache-control'], /no-store/);
 });
+test('pinned CDN dependencies enforce SHA-384 SRI and drop unpkg/@latest', async () => {
+  assert.doesNotMatch(vercelRaw, /unpkg\.com/i, 'unpkg.com removed from CSP');
+  for (const page of ['index.html', 'intakeformulier.html', 'freecell/FreecellJS.html']) {
+    const html = await read(page);
+    assert.doesNotMatch(html, /unpkg\.com/i, `${page} must not load unpkg.com`);
+    assert.doesNotMatch(html, /@latest\b/i, `${page} must not use @latest CDN tags`);
+    assert.doesNotMatch(html, /supabase-js@2["']/i, `${page} must pin exact supabase-js version`);
+
+    const jsdelivrScripts = html.match(/<script[^>]+cdn\.jsdelivr\.net[^>]*>/gi) ?? [];
+    for (const tag of jsdelivrScripts) {
+      assert.match(tag, /\bintegrity="sha384-[A-Za-z0-9+/=]+"/, `${page}: SRI missing on ${tag}`);
+      assert.match(tag, /\bcrossorigin="anonymous"/, `${page}: crossorigin missing on ${tag}`);
+    }
+  }
+});
+
+test('FreeCell uses patched jQuery 3.7.1 + jQuery UI 1.14.1 without legacy vulnerable bundles', async () => {
+  const fcHtml = await read('freecell/FreecellJS.html');
+  assert.match(fcHtml, /js\/jquery-3\.7\.1\.min\.js/);
+  assert.match(fcHtml, /js\/jquery-migrate-3\.5\.2\.min\.js/);
+  assert.match(fcHtml, /js\/jquery-ui-1\.14\.1\/jquery-ui\.min\.js/);
+  assert.equal(existsSync(new URL('freecell/js/jquery-3.0.0.min.js', root)), false);
+  assert.equal(existsSync(new URL('freecell/js/jquery-ui-1.11.4', root)), false);
+});
