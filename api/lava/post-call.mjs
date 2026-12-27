@@ -6,13 +6,12 @@
 // transcript afterwards.
 //
 // It claims BEFORE extracting, for two reasons: a conversation LAVA already
-// reported must not be mailed twice (Review Focus 1), and the claim check is
+// reported must not be mailed twice, and the claim check is
 // free while the extraction is a Claude call. If anything after the claim
 // fails, the claim is released so the lead is not lost in silence.
 //
 // Signature: ElevenLabs sends `ElevenLabs-Signature: t=<unix>,v0=<hex>` where
-// the HMAC covers `<t>.<raw body>`. The plan said "HMAC over the raw body";
-// that would not verify a real delivery, so this follows the wire format.
+// the HMAC covers `<t>.<raw body>`. Follows the ElevenLabs wire format.
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
@@ -48,6 +47,7 @@ const usable = (value) => (typeof value === 'string' && value.trim() !== '' ? va
 function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
   res.end(JSON.stringify(payload));
 }
 
@@ -81,7 +81,7 @@ async function readRawBody(req) {
 
   // Last resort: the body was parsed and the bytes are gone. Re-serialising is
   // not byte-exact in general, so this is a best effort rather than a
-  // guarantee; see VERIFIED_SHAPES in docs/lava-agent-config.md.
+  // guarantee.
   return req.body && typeof req.body === 'object' ? JSON.stringify(req.body) : '';
 }
 

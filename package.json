@@ -1,4 +1,9 @@
 {
+  "name": "mnrv",
+  "private": true,
+  "description": "MNRV Development by Dave Vera — Less to worry about. More to celebrate.",
+  "author": "MNRV Development by Dave Vera",
+  "license": "UNLICENSED",
   "scripts": {
     "build:services": "node scripts/generate-service-pages.mjs",
     "configure:lava": "node --env-file=.env.local scripts/configure-lava-agent.mjs",

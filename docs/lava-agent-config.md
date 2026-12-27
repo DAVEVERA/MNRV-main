@@ -1,7 +1,5 @@
-# LAVA — agentconfiguratie en verificatieverslag
+# LAVA Agent Configuratie — MNRV Development by Dave Vera
 
-**Plan:** `docs/superpowers/plans/2026-10-18-mnrv-lava-voice-agent.md`
-**Ontwerp:** `docs/superpowers/specs/2026-10-18-mnrv-lava-voice-agent-design.md`
 
 Dit document legt elke instelling van de ElevenLabs-agent vast, zodat de
 workspace opnieuw op te bouwen is zonder in het dashboard te hoeven kijken.

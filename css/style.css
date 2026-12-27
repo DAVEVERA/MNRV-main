@@ -5,7 +5,7 @@
 /* --- CSS Custom Properties --- */
 @font-face {
   font-family: "MNRV MS Sans Serif";
-  src: url("../assets/audio/win95-media-player-master/example/src/ms-sans-serif.ttf") format("truetype");
+  src: url("../assets/fonts/ms-sans-serif.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: swap;

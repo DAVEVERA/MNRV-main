@@ -397,7 +397,7 @@ function footer() {
     <div class="site-footer__inner">
       <div class="footer-brand">
         <img src="/assets/img/MNRV_logos/seasonal/christmas_logo-transparent.webp" alt="MNRV" width="88" height="88" loading="lazy">
-        <p>MNRV verbindt strategie, operations, design, development en AI. We bouwen websites, commerceplatformen, software-integraties en AI-systemen die aantoonbaar werk uit handen nemen.</p>
+        <p>MNRV Development by Dave Vera — strategie, operations, design, development en AI. Less to worry about. More to celebrate.</p>
       </div>
       <nav class="footer-column" aria-label="Diensten">
         <h2>Diensten</h2>
@@ -424,7 +424,7 @@ function footer() {
         </ul>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 MNRV / Dave Vera — mnrv.nl</span>
+        <span>© 2026 MNRV Development by Dave Vera — mnrv.nl</span>
         <div class="footer-bottom__links">
           <a href="/assets/Documenten/MNRV_Privacyverklaring_12-06-2026.pdf">Privacy</a>
           <a href="/assets/Documenten/MNRV_Cookieverklaring_12-06-2026.pdf">Cookies</a>
@@ -435,6 +435,7 @@ function footer() {
       </div>
     </div>
   </footer>
+  <script src="/js/site-guard.js" defer></script>
   <script src="/components/cookie-banner.js" defer></script>`;
 }
 
@@ -444,6 +445,7 @@ function documentHead({ title, description, canonical, schema }) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="MNRV Development by Dave Vera">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">

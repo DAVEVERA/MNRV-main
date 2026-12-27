@@ -1,4 +1,4 @@
-// --- notes.mjs and shell.mjs (Task 11) ---
+// notes.mjs and shell.mjs
 // Both modules are pure: no DOM, no network, so the browser entry and these
 // tests import exactly the same code.
 

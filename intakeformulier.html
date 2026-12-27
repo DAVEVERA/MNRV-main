@@ -24,6 +24,7 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="MNRV Development by Dave Vera">
   <title>Intakeformulier Nieuwe Website — MNRV</title>
   <meta name="description" content="Vul het MNRV intakeformulier in voor jouw nieuwe website. Deel je wensen, doelen en beeldmateriaal — MNRV zorgt voor de rest. Snel, professioneel en persoonlijk.">
   <link rel="canonical" href="https://mnrv.nl/intakeformulier.html">
@@ -356,6 +357,7 @@
   <link rel="stylesheet" href="components/cookie-banner.css">
   <script src="components/cookie-banner.js" defer></script>
   <link rel="alternate" hreflang="nl" href="https://mnrv.nl/intakeformulier.html">
+  <script src="/js/site-guard.js" defer></script>
 </head>
 
 <body>
@@ -687,9 +689,12 @@ function renderFileList(inputId, outputId) {
     return;
   }
 
-  output.innerHTML = files
-    .map(file => `${file.name} — ${(file.size / 1024 / 1024).toFixed(2)}MB`)
-    .join("<br>");
+  output.textContent = "";
+  files.forEach(file => {
+    const line = document.createElement("div");
+    line.textContent = `${file.name} — ${(file.size / 1024 / 1024).toFixed(2)}MB`;
+    output.appendChild(line);
+  });
 }
 
 document.getElementById("context_files").addEventListener("change", function () {
@@ -917,9 +922,6 @@ window.MNRV = window.MNRV || {};
 </script>
 
 <script>
-/* ============================================
-   CLIPPY ASSISTANT — MNRV INTAKEFORMULIER
-   ============================================ */
 (function() {
   var agent = null;
   var clippyHidden = false;

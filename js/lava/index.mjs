@@ -150,8 +150,6 @@ function hideWindow(id) {
   if (el) el.classList.add('hidden');
 }
 
-// --- markup ---------------------------------------------------
-
 // The retro desktop ships these windows in index.html. Every other page gets
 // them injected, so the ids and the client stay identical across shells.
 const PANEL_HTML = `
@@ -224,8 +222,6 @@ function ensureMarkup() {
   }
 }
 
-// --- notes ----------------------------------------------------
-
 const notes = createNotesModel();
 
 function renderNotes() {
@@ -250,8 +246,6 @@ function renderNotes() {
   }
 }
 
-// --- meter ----------------------------------------------------
-
 function renderMeter(bars) {
   const container = $('lava-meter');
   if (!container) return;
@@ -271,8 +265,6 @@ function buildMeter() {
     meter.appendChild(bar);
   }
 }
-
-// --- the session ----------------------------------------------
 
 const state = {
   conversation: null,
@@ -346,8 +338,6 @@ async function mintToken() {
   return res.json();
 }
 
-// --- client tools the agent calls -----------------------------
-
 function update_notes({ understood, open } = {}) {
   notes.apply({ understood, open });
   renderNotes();
@@ -386,8 +376,6 @@ function show_appointment({ label, icsText } = {}) {
   }
   return 'ok';
 }
-
-// --- shells ---------------------------------------------------
 
 function openShell() {
   ensureMarkup();
@@ -433,8 +421,6 @@ function closeShell() {
     $(id)?.classList.add('hidden');
   }
 }
-
-// --- lifecycle ------------------------------------------------
 
 async function start() {
   // Inside the sandboxed portfolio iframe the microphone can never be granted,
@@ -535,8 +521,6 @@ function sendCorrection() {
   }
 }
 
-// --- wiring ---------------------------------------------------
-
 function wire() {
   ensureMarkup();
   buildMeter();
@@ -591,7 +575,6 @@ if (document.readyState === 'loading') {
 
 window.LAVA = { start, stop };
 
-// --- seams for tests -----------------------------------------
 // The wiring above is where this module's real defects have lived, so
 // tests/lava-client.test.mjs drives it against a fake DOM.
 export function __setConversationForTest(conversation) {

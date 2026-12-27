@@ -1,4 +1,4 @@
-// --- LAVA.exe in the retro desktop (Task 12) ---
+// LAVA.exe in the retro desktop
 // Static assertions over the shipped HTML and CSS, in the style of
 // tests/reported-diagnostics.test.mjs. No DOM, no browser.
 
@@ -120,7 +120,7 @@ test('the browser client registers both documented client tools', () => {
 });
 
 test('the browser client handles every status the session endpoint can return', () => {
-  // Task 6 ledger: the endpoint answers 403, 429, 502 and 503.
+  // the endpoint answers 403, 429, 502 and 503.
   for (const status of ['403', '429', '502', '503']) {
     assert.match(clientJs, new RegExp(status), `the client ignores session status ${status}`);
   }
@@ -138,7 +138,7 @@ test('the correction button sends a message to LAVA rather than editing the note
   assert.match(clientJs, /Dat klopt niet\./);
 });
 
-// --- overlay shell and site integration (Task 13) ---
+// Overlay shell and site integration
 
 const modernPath = new URL('../assets/mnrv.html', import.meta.url);
 const vercelPath = new URL('../vercel.json', import.meta.url);

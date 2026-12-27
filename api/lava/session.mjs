@@ -15,6 +15,7 @@ const DEFAULT_DAILY_LIMIT = 20;
 function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
   res.end(JSON.stringify(payload));
 }
 
@@ -55,6 +56,22 @@ function hashIp(ip) {
     .digest('hex');
 }
 
+function isAllowedOrigin(req) {
+  const origin = req.headers?.origin;
+  if (typeof origin !== 'string' || !origin.trim()) return true;
+  try {
+    const parsed = new URL(origin);
+    const host = parsed.hostname.toLowerCase();
+    if (parsed.protocol === 'https:' && (host === 'mnrv.nl' || host === 'www.mnrv.nl' || host.endsWith('-daves-projects-39f7382e.vercel.app'))) {
+      return true;
+    }
+    if (parsed.protocol === 'http:' && (host === 'localhost' || host === '127.0.0.1')) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 function dailyLimit() {
   const n = Number.parseInt(process.env.LAVA_DAILY_LIMIT ?? '', 10);
   return Number.isFinite(n) && n > 0 ? n : DEFAULT_DAILY_LIMIT;
@@ -64,6 +81,10 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return sendJson(res, 405, { error: 'method_not_allowed' });
+  }
+
+  if (!isAllowedOrigin(req)) {
+    return sendJson(res, 403, { error: 'forbidden_origin' });
   }
 
   const { turnstileToken } = await readBody(req);

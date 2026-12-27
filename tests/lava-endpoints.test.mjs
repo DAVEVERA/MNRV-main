@@ -1,4 +1,4 @@
-// --- google.mjs (Task 4) ---
+// google.mjs
 import assert from 'node:assert/strict';
 import { createHash, createHmac, createVerify, generateKeyPairSync } from 'node:crypto';
 import test from 'node:test';
@@ -460,7 +460,7 @@ test('countLavaEventsPerDay keys are YYYY-MM-DD in Amsterdam time, including aro
   });
 });
 
-// --- session.mjs (Task 6) ---
+// session.mjs
 // Requests are hand-made: { method, headers, body } with `body` already parsed
 // (what Vercel's Node runtime provides for JSON). The handler also reads the
 // raw stream when `body` is absent. `res` is a recorder with the Node surface
@@ -675,7 +675,7 @@ test('session still hands out the token when recording the grant fails', async (
   });
 });
 
-// --- availability.mjs (Task 7) ---
+// availability.mjs
 
 const AVAILABILITY_NOW = new Date('2026-10-19T08:00:00.000Z');
 
@@ -775,7 +775,7 @@ test('availability fails closed when the calendar cannot be read', async () => {
   });
 });
 
-// --- book.mjs (Task 8) ---
+// book.mjs
 
 const BOOK_NOW = new Date('2026-10-19T08:00:00.000Z');
 const BOOK_BODY = {
@@ -973,7 +973,7 @@ test('book returns icsText containing the booked start time and visitor invitati
   });
 });
 
-// --- report.mjs (Task 9) ---
+// report.mjs
 
 const REPORT_NOW = new Date('2026-10-19T08:00:00.000Z');
 
@@ -1244,7 +1244,7 @@ test('sendMail throws when RESEND_API_KEY is absent instead of posting unauthent
   });
 });
 
-// --- post-call.mjs (Task 10) ---
+// post-call.mjs
 
 const WEBHOOK_SECRET = 'wh-secret';
 const POST_CALL_NOW = new Date('2026-10-19T08:00:00.000Z');
@@ -1475,7 +1475,7 @@ test('extractReport asks Claude for strings only and returns the parsed report',
     assert.equal(calls[0].init.headers['x-api-key'], 'sk-test');
     const sent = JSON.parse(calls[0].init.body);
     assert.match(sent.model, /^claude-/);
-    // Task 3 ruling: a non-string field is silently dropped downstream, so the
+    // a non-string field is silently dropped downstream, so the
     // prompt has to forbid them at the source.
     assert.match(JSON.stringify(sent.messages), /string/i);
   });

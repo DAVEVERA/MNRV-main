@@ -3,11 +3,11 @@
 // invitation, never the transcript or the lead label.
 //
 // Order matters. The claim is taken BEFORE mailing, so LAVA's own tool call and
-// the post-call fallback cannot both deliver (Review Focus 1). If the owner's
+// the post-call fallback cannot both deliver. If the owner's
 // mail then fails, the claim is released so the fallback can still try — the
 // one outcome this project cannot absorb is a lead that silently vanishes.
 // The visitor's mail is sent last and its failure is swallowed: a typo'd
-// address must not cost Dave the lead (Review Focus 5).
+// address must not cost Dave the lead.
 
 import { icsUidForSlot } from './_lib/appointment.mjs';
 import { verifyToolAuth } from './_lib/guards.mjs';
@@ -21,6 +21,7 @@ const ICS_FILENAME = 'afspraak.ics';
 function sendJson(res, statusCode, payload) {
   res.statusCode = statusCode;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
   res.end(JSON.stringify(payload));
 }
 
@@ -106,7 +107,7 @@ function escapeHtml(value) {
 
 /**
  * Composes and delivers one conversation's report. Exported so the post-call
- * fallback (Task 10) reuses this exact path instead of duplicating it — two
+ * fallback reuses this exact path instead of duplicating it — two
  * implementations would drift and Dave would get two differently shaped mails.
  *
  * @returns {Promise<{ status: number, payload: object }>}
