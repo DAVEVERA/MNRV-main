@@ -515,7 +515,7 @@ a {
 .nedry-video-body {
   flex: 1;
   padding: 6px;
-  background: #000;
+  background: transparent;
   border: 2px solid;
   border-color: var(--win-btn-shadow) var(--win-btn-highlight) var(--win-btn-highlight) var(--win-btn-shadow);
   overflow: hidden;
@@ -525,7 +525,7 @@ a {
   display: block;
   width: 100%;
   height: 100%;
-  background: #000;
+  background: transparent;
   object-fit: contain;
 }
 
