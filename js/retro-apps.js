@@ -45,16 +45,20 @@
     return '<div class="win-titlebar-buttons">' + controls + '</div>';
   }
 
+  function iconSrc(icon) {
+    return icon.indexOf('/') !== -1 ? icon : ICONS + icon;
+  }
+
   function titlebar(title, icon, controls) {
     return '<div class="win-titlebar">' +
-      (icon ? '<img class="win-titlebar-icon" src="' + ICONS + icon + '" alt="" draggable="false">' : '') +
+      (icon ? '<img class="win-titlebar-icon" src="' + iconSrc(icon) + '" alt="" draggable="false">' : '') +
       '<span class="win-titlebar-title">' + title + '</span>' + windowButtons(controls) + '</div>';
   }
 
   function desktopIcon(label, target, icon, id) {
     return '<div class="desktop-icon retro-app-icon" tabindex="0" role="button" data-window="' + target + '"' +
       (id ? ' id="' + id + '"' : '') + '>' +
-      '<img class="icon-img" src="' + ICONS + icon + '" alt="" draggable="false">' +
+      '<img class="icon-img" src="' + iconSrc(icon) + '" alt="" draggable="false">' +
       '<span class="icon-label">' + label + '</span></div>';
   }
 
@@ -62,7 +66,7 @@
     var container = document.querySelector('.desktop-icons');
     if (!container || document.getElementById('retro-computer-icon')) return;
     container.insertAdjacentHTML('afterbegin',
-      desktopIcon('Deze computer', 'computer-window', 'w98_Computer_32x32_4.png', 'retro-computer-icon') +
+      desktopIcon('Deze computer', 'computer-window', 'img/icons/computer_explorer-4.png', 'retro-computer-icon') +
       desktopIcon('Configuratie\u00adscherm', 'control-panel-window', 'w98_DirectoryControlPanel_32x32_4.png', 'retro-control-icon') +
       desktopIcon('Prullenbak', 'recycle-window', 'w98_RecycleBinEmpty_32x32_4.png', 'recycle-desktop-icon') +
       desktopIcon('Kladblok', 'notepad-window', 'w98_Notepad_32x32_4.png', 'retro-notepad-icon') +
@@ -78,7 +82,7 @@
     var separator = shutdown.previousElementSibling;
     separator.insertAdjacentHTML('beforebegin',
       '<div class="start-menu-item" data-open-window="computer-window" tabindex="0">' +
-        '<img src="' + ICONS + 'w98_Computer_16x16_4.png" alt=""><span>Deze computer</span></div>' +
+        '<img src="img/icons/computer_explorer-4.png" alt=""><span>Deze computer</span></div>' +
       '<div class="start-menu-item" data-open-window="control-panel-window" tabindex="0">' +
         '<img src="' + ICONS + 'w98_DirectoryControlPanel_16x16_4.png" alt=""><span>Configuratiescherm</span></div>' +
       '<div class="start-menu-item" id="start-run" data-open-window="run-window" tabindex="0">' +
@@ -91,7 +95,7 @@
     if (!desktop || document.getElementById('computer-window')) return;
     desktop.insertAdjacentHTML('beforeend', `
       <section id="computer-window" class="win-window hidden retro-app-window computer-window" aria-label="Deze computer">
-        ${titlebar('Deze computer', 'w98_Computer_16x16_4.png')}
+        ${titlebar('Deze computer', 'img/icons/computer_explorer-4.png')}
         <div class="win-menubar retro-real-menu" role="menubar">
           <button type="button">Bestand</button><button type="button">Bewerken</button><button type="button">Beeld</button><button type="button">Help</button>
         </div>
