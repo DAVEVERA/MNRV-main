@@ -3,12 +3,15 @@
   'use strict';
 
   var ICONS = 'assets/icons/';
+  var DIALUP_ICONS = 'dialup_connection/iconen/';
+  var DIALUP_AUDIO = 'dialup_connection/modemdialup.mp3';
   var STORAGE = {
     note: 'mnrv95.notepad',
     display: 'mnrv95.display',
     recycle: 'mnrv95.recycle',
     deleted: 'mnrv95.deleted',
-    dialup: 'mnrv95.dialup'
+    dialup: 'mnrv95.dialup',
+    dialupPrefs: 'mnrv95.dialup.prefs'
   };
   var projectFiles = [
     { name: 'MNRV_LEESMIJ.TXT', icon: 'w98_NotepadFile_32x32_4.png', type: 'Tekstdocument', size: '2 kB' },
@@ -71,7 +74,7 @@
       desktopIcon('Prullenbak', 'recycle-window', 'w98_RecycleBinEmpty_32x32_4.png', 'recycle-desktop-icon') +
       desktopIcon('Kladblok', 'notepad-window', 'w98_Notepad_32x32_4.png', 'retro-notepad-icon') +
       desktopIcon('Paint', 'paint-window', 'w98_Paint_32x32_4.png', 'retro-paint-icon') +
-      desktopIcon('Inbelverbinding', 'dialup-window', 'w98_Network_32x32_4.png', 'retro-dialup-icon')
+      desktopIcon('Inbel\u00adverbinding', 'dialup-window', DIALUP_ICONS + 'modem_32.png', 'retro-dialup-icon')
     );
   }
 
@@ -177,18 +180,109 @@
         <div class="win-statusbar"><span class="win-statusbar-section" id="paint-status">Sleep over het tekenvel om te tekenen.</span><span class="win-statusbar-section">900 x 500</span></div>
       </section>
 
-      <section id="dialup-window" class="win-window hidden retro-app-window dialup-window" aria-label="Inbelverbinding" data-context-help="Vul uw inbelgegevens in en klik op Verbinden om de gesimuleerde MNRV Net-verbinding tot stand te brengen.">
-        ${titlebar('Verbinding maken met MNRV Net', '', 'help-close')}
-        <div class="win-body dialup-body">
-          <div class="dialup-heading"><img src="${ICONS}w98_Network_32x32_4.png" alt=""><p>Typ uw gebruikersnaam en wachtwoord en klik vervolgens op Verbinden.</p></div>
-          <label>Gebruikersnaam:<input id="dialup-user" class="win-input" value="bezoeker"></label>
-          <label>Wachtwoord:<input id="dialup-password" class="win-input" type="password" value="mnrv95"></label>
-          <label>Telefoonnummer:<input class="win-input" value="06-95-MNRV-NET" readonly></label>
-          <label class="dialup-remember"><input type="checkbox" checked> Wachtwoord opslaan</label>
-          <div class="dialup-progress" aria-hidden="true"><span id="dialup-progress-bar"></span></div>
-          <p id="dialup-status" role="status">Niet verbonden.</p>
+      <section id="dialup-window" class="win-window hidden retro-app-window dialup-window" data-screen="connect" aria-label="Inbelverbinding" data-context-help="Vul uw gebruikersnaam, wachtwoord en telefoonnummer in en klik op Verbinden om in te bellen op Internet.">
+        <div class="win-titlebar">
+          <img class="win-titlebar-icon" src="${DIALUP_ICONS}verbinding_16.png" alt="" draggable="false">
+          <span class="win-titlebar-title" id="dialup-title-text">Verbinding maken</span>
+          ${windowButtons('help-close')}
         </div>
-        <div class="retro-dialog-actions dialup-actions"><button class="win-btn win-btn-default" id="dialup-connect" type="button">Verbinden</button><button class="win-btn close-dialog-button" type="button">Annuleren</button></div>
+        <div class="win-body dialup-body">
+          <form id="dialup-screen-connect" class="dialup-pane" autocomplete="off">
+            <div class="dialup-header-row">
+              <img src="${DIALUP_ICONS}verbinding_32.png" alt="" width="32" height="32" draggable="false">
+              <div class="dialup-header-copy">
+                <strong>Internet</strong>
+                <span>Inbelverbinding (56K V.90)</span>
+              </div>
+            </div>
+            <hr class="dialup-rule">
+            <div class="dialup-field">
+              <label for="dialup-user"><u>G</u>ebruikersnaam:</label>
+              <input id="dialup-user" class="win-input" type="text" value="bezoeker@mnrv.nl">
+            </div>
+            <div class="dialup-field">
+              <label for="dialup-password"><u>W</u>achtwoord:</label>
+              <input id="dialup-password" class="win-input" type="password" value="mnrv1995">
+            </div>
+            <div class="dialup-field dialup-field-check">
+              <span></span>
+              <label class="dialup-checkbox-row"><input id="dialup-save-pass" type="checkbox" checked> <span>Wachtwoord <u>o</u>pslaan</span></label>
+            </div>
+            <hr class="dialup-rule">
+            <div class="dialup-field">
+              <label for="dialup-phone"><u>T</u>elefoonnummer:</label>
+              <input id="dialup-phone" class="win-input" type="tel" value="06760-12321">
+            </div>
+            <div class="dialup-field">
+              <label for="dialup-location"><u>K</u>iezen vanaf:</label>
+              <select id="dialup-location" class="win-input dialup-select">
+                <option value="Standaardlocatie">Standaardlocatie</option>
+                <option value="Thuis (Amsterdam)">Thuis (Amsterdam)</option>
+                <option value="Kantoor (Rotterdam)">Kantoor (Rotterdam)</option>
+              </select>
+            </div>
+            <hr class="dialup-rule">
+            <div class="dialup-btn-row">
+              <button class="win-btn win-btn-default" id="dialup-connect" type="submit"><u>V</u>erbinden</button>
+              <button class="win-btn close-dialog-button" id="dialup-connect-cancel" type="button">Annuleren</button>
+            </div>
+          </form>
+
+          <div id="dialup-screen-dialing" class="dialup-pane" hidden>
+            <div class="dialup-dialing-top">
+              <img class="dialup-dialing-icon" src="${DIALUP_ICONS}kiezen_32.png" alt="" width="32" height="32" draggable="false">
+              <div class="dialup-dialing-copy">
+                <p class="dialup-status-line" id="dialup-status" role="status" aria-live="polite">Modem wordt geïnitialiseerd...</p>
+                <div class="dialup-progress" id="dialup-progress-track" role="progressbar" aria-label="Voortgang inbelverbinding" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="dialup-progress-bar"></span></div>
+                <div class="dialup-modem-leds" aria-label="Modemstatuslampjes">
+                  <span class="dialup-led" data-led="oh" title="Off-Hook (telefoonlijn open)">OH</span>
+                  <span class="dialup-led" data-led="tx" title="Verzenden">TX</span>
+                  <span class="dialup-led" data-led="rx" title="Ontvangen">RX</span>
+                  <span class="dialup-led" data-led="cd" title="Carrier Detect">CD</span>
+                  <button class="win-btn dialup-mute-btn" id="dialup-mute-btn" type="button" aria-pressed="false">Geluid: Aan</button>
+                </div>
+              </div>
+              <div class="dialup-dialing-actions">
+                <button class="win-btn" id="dialup-cancel-dial" type="button">Annuleren</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="dialup-screen-established" class="dialup-pane" hidden>
+            <p class="dialup-established-lead"><strong>U bent verbonden met Internet.</strong></p>
+            <div class="dialup-established-info">
+              <p>Als u de status van de verbinding wilt controleren of de verbinding wilt verbreken, dubbelklikt u op het pictogram voor Inbelverbinding op de taakbalk.</p>
+              <div class="dialup-minitray" aria-hidden="true">
+                <img id="dialup-minitray-icon" src="${DIALUP_ICONS}tray_rust.png" alt="" width="16" height="16" draggable="false">
+                <span id="dialup-minitray-clock">12:00</span>
+              </div>
+            </div>
+            <label class="dialup-checkbox-row dialup-dont-show-row"><input id="dialup-dont-show" type="checkbox"> <span>Dit venster niet meer weergeven</span></label>
+            <div class="dialup-btn-row">
+              <button class="win-btn win-btn-default" id="dialup-established-close" type="button">Sluiten</button>
+              <button class="win-btn" id="dialup-more-info" type="button">Meer informatie...</button>
+            </div>
+          </div>
+
+          <div id="dialup-screen-status" class="dialup-pane" hidden>
+            <div class="dialup-status-layout">
+              <div class="dialup-status-visual" aria-hidden="true">
+                <img src="${DIALUP_ICONS}verbinding_32.png" alt="" width="32" height="32" draggable="false">
+                <img class="dialup-status-mini-icon" id="dialup-status-mini-icon" src="${DIALUP_ICONS}tray_rust.png" alt="" width="16" height="16" draggable="false">
+              </div>
+              <dl class="dialup-stats">
+                <dt>Verbonden met:</dt><dd id="dialup-speed">56.600 bps</dd>
+                <dt>Duur:</dt><dd id="dialup-duration">000:00:00</dd>
+                <dt>Bytes ontvangen:</dt><dd id="dialup-rx">0</dd>
+                <dt>Bytes verzonden:</dt><dd id="dialup-tx">0</dd>
+              </dl>
+              <div class="dialup-status-buttons">
+                <button class="win-btn win-btn-default" id="dialup-status-ok" type="button">OK</button>
+                <button class="win-btn" id="dialup-disconnect" type="button">Verbreken</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section id="run-window" class="win-window win-dialog hidden run-window" data-no-taskbar="true" aria-label="Uitvoeren" data-context-help="Typ de naam van een programma, map of document dat u wilt openen.">
@@ -548,64 +642,552 @@
 
   function playModemSound() {
     var AudioContext = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContext) return;
+    if (!AudioContext) return { stop: function() {} };
     var audio = new AudioContext();
     var now = audio.currentTime;
-    [440, 620, 880, 300, 1200, 760].forEach(function(frequency, index) {
+    var closed = false;
+    [440, 620, 880, 300, 1200, 760, 2100, 1450].forEach(function(frequency, index) {
       var oscillator = audio.createOscillator();
       var gain = audio.createGain();
       oscillator.type = index > 2 ? 'square' : 'sine';
       oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0, now + index * 0.12);
-      gain.gain.linearRampToValueAtTime(0.035, now + index * 0.12 + 0.01);
-      gain.gain.linearRampToValueAtTime(0, now + index * 0.12 + 0.1);
+      gain.gain.setValueAtTime(0, now + index * 0.14);
+      gain.gain.linearRampToValueAtTime(0.035, now + index * 0.14 + 0.01);
+      gain.gain.linearRampToValueAtTime(0, now + index * 0.14 + 0.12);
       oscillator.connect(gain).connect(audio.destination);
-      oscillator.start(now + index * 0.12);
-      oscillator.stop(now + index * 0.12 + 0.11);
+      oscillator.start(now + index * 0.14);
+      oscillator.stop(now + index * 0.14 + 0.13);
     });
-    window.setTimeout(function() { audio.close(); }, 1200);
+    var timer = window.setTimeout(function() {
+      if (!closed) {
+        closed = true;
+        audio.close().catch(function() {});
+      }
+    }, 1600);
+    return {
+      stop: function() {
+        window.clearTimeout(timer);
+        if (!closed) {
+          closed = true;
+          audio.close().catch(function() {});
+        }
+      }
+    };
+  }
+
+  function createModemAudioPlayer() {
+    var audio = null;
+    var fallback = null;
+    var fadeTimer = null;
+    var muted = false;
+
+    function clearFade() {
+      if (fadeTimer) {
+        window.clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+    }
+
+    function stop() {
+      clearFade();
+      if (fallback) {
+        fallback.stop();
+        fallback = null;
+      }
+      if (audio) {
+        try {
+          audio.pause();
+          audio.currentTime = 0;
+        } catch (error) {}
+      }
+    }
+
+    function fadeOut() {
+      clearFade();
+      if (fallback) {
+        fallback.stop();
+        fallback = null;
+      }
+      if (!audio || audio.paused) return;
+      fadeTimer = window.setInterval(function() {
+        if (!audio || audio.volume <= 0.08) {
+          stop();
+          return;
+        }
+        audio.volume = Math.max(0, audio.volume - 0.1);
+      }, 45);
+    }
+
+    function setMuted(nextMuted) {
+      muted = Boolean(nextMuted);
+      if (audio) audio.muted = muted;
+      if (muted && fallback) {
+        fallback.stop();
+        fallback = null;
+      }
+    }
+
+    function start() {
+      stop();
+      if (muted) return;
+      try {
+        if (!audio) {
+          audio = new Audio(DIALUP_AUDIO);
+          audio.preload = 'auto';
+        }
+        audio.muted = muted;
+        audio.volume = 0.7;
+        audio.currentTime = 0;
+        var playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function() {
+            if (!muted) fallback = playModemSound();
+          });
+        }
+      } catch (error) {
+        if (!muted) fallback = playModemSound();
+      }
+    }
+
+    return {
+      start: start,
+      stop: stop,
+      fadeOut: fadeOut,
+      setMuted: setMuted,
+      isMuted: function() { return muted; }
+    };
+  }
+
+  function injectDialupTrayIcon() {
+    var tray = document.querySelector('.system-tray');
+    var clock = document.getElementById('tray-clock');
+    if (!tray || document.getElementById('dialup-tray-btn')) return;
+    var btn = document.createElement('button');
+    btn.id = 'dialup-tray-btn';
+    btn.className = 'dialup-tray-btn';
+    btn.type = 'button';
+    btn.hidden = true;
+    btn.setAttribute('aria-label', 'Inbelverbinding: verbonden met Internet (56.600 bps)');
+    btn.title = 'Verbonden met Internet (56.600 bps) — Dubbelklik voor status';
+    btn.innerHTML = '<img id="dialup-tray-img" src="' + DIALUP_ICONS + 'tray_rust.png" alt="" width="16" height="16" draggable="false">';
+    if (clock && clock.parentNode === tray) tray.insertBefore(btn, clock);
+    else tray.appendChild(btn);
   }
 
   function initDialup() {
-    var button = document.getElementById('dialup-connect');
-    var status = document.getElementById('dialup-status');
+    var win = document.getElementById('dialup-window');
+    var form = document.getElementById('dialup-screen-connect');
+    var connectBtn = document.getElementById('dialup-connect');
+    var statusEl = document.getElementById('dialup-status');
     var bar = document.getElementById('dialup-progress-bar');
-    if (!button) return;
-    var connected = readJson(STORAGE.dialup, false);
-    var busy = false;
+    var track = document.getElementById('dialup-progress-track');
+    if (!win || !form || !connectBtn) return;
 
-    function render() {
-      status.textContent = connected ? 'Verbonden met MNRV Net op 56.000 bps.' : 'Niet verbonden.';
-      button.textContent = connected ? 'Verbinding verbreken' : 'Verbinden';
-      bar.style.width = connected ? '100%' : '0%';
-      document.body.classList.toggle('dialup-connected', connected);
+    injectDialupTrayIcon();
+
+    var titleText = document.getElementById('dialup-title-text');
+    var userInput = document.getElementById('dialup-user');
+    var passInput = document.getElementById('dialup-password');
+    var savePass = document.getElementById('dialup-save-pass');
+    var phoneInput = document.getElementById('dialup-phone');
+    var locationSelect = document.getElementById('dialup-location');
+    var muteBtn = document.getElementById('dialup-mute-btn');
+    var cancelDialBtn = document.getElementById('dialup-cancel-dial');
+    var dontShowCheck = document.getElementById('dialup-dont-show');
+    var establishedCloseBtn = document.getElementById('dialup-established-close');
+    var moreInfoBtn = document.getElementById('dialup-more-info');
+    var statusOkBtn = document.getElementById('dialup-status-ok');
+    var disconnectBtn = document.getElementById('dialup-disconnect');
+    var speedEl = document.getElementById('dialup-speed');
+    var durationEl = document.getElementById('dialup-duration');
+    var rxEl = document.getElementById('dialup-rx');
+    var txEl = document.getElementById('dialup-tx');
+    var trayBtn = document.getElementById('dialup-tray-btn');
+    var trayImg = document.getElementById('dialup-tray-img');
+    var miniTrayIcon = document.getElementById('dialup-minitray-icon');
+    var miniTrayClock = document.getElementById('dialup-minitray-clock');
+    var statusMiniIcon = document.getElementById('dialup-status-mini-icon');
+    var leds = {
+      oh: win.querySelector('[data-led="oh"]'),
+      tx: win.querySelector('[data-led="tx"]'),
+      rx: win.querySelector('[data-led="rx"]'),
+      cd: win.querySelector('[data-led="cd"]')
+    };
+
+    var screens = {
+      connect: document.getElementById('dialup-screen-connect'),
+      dialing: document.getElementById('dialup-screen-dialing'),
+      established: document.getElementById('dialup-screen-established'),
+      status: document.getElementById('dialup-screen-status')
+    };
+
+    var screenMeta = {
+      connect: {
+        title: 'Verbinding maken',
+        help: 'Vul uw gebruikersnaam, wachtwoord en telefoonnummer in en klik op Verbinden om in te bellen op Internet.'
+      },
+      dialing: {
+        title: 'Verbinding maken met Internet',
+        help: 'Windows kiest het inbelnummer en brengt via het 56K-modem verbinding tot stand.'
+      },
+      established: {
+        title: 'Verbinding tot stand gebracht',
+        help: 'U bent verbonden met Internet. Gebruik het knipperende pictogram rechtsonder op de taakbalk om de status te bekijken.'
+      },
+      status: {
+        title: 'Verbonden met Internet',
+        help: 'Bekijk de actuele verbindingsduur en verzonden/ontvangen bytes, of klik op Verbreken om op te hangen.'
+      }
+    };
+
+    var locationPhones = {
+      'Standaardlocatie': '06760-12321',
+      'Thuis (Amsterdam)': '020-555-0195',
+      'Kantoor (Rotterdam)': '010-555-0156'
+    };
+
+    var prefs = readJson(STORAGE.dialupPrefs, {
+      username: 'bezoeker@mnrv.nl',
+      savePassword: true,
+      location: 'Standaardlocatie',
+      phone: '06760-12321',
+      skipEstablished: false,
+      muted: false
+    });
+
+    var connected = Boolean(readJson(STORAGE.dialup, false));
+    var busy = false;
+    var activeScreen = 'connect';
+    var dialTimers = [];
+    var clockTimer = null;
+    var blinkTimer = null;
+    var connectedSince = null;
+    var bytesRx = 0;
+    var bytesTx = 0;
+    var speedBps = '56.600 bps';
+    var audioPlayer = createModemAudioPlayer();
+
+    if (prefs.username) userInput.value = prefs.username;
+    savePass.checked = prefs.savePassword !== false;
+    if (prefs.location && locationPhones[prefs.location]) locationSelect.value = prefs.location;
+    if (prefs.phone) phoneInput.value = prefs.phone;
+    dontShowCheck.checked = Boolean(prefs.skipEstablished);
+    audioPlayer.setMuted(Boolean(prefs.muted));
+
+    function savePrefs() {
+      prefs = {
+        username: userInput.value.trim() || 'bezoeker@mnrv.nl',
+        savePassword: savePass.checked,
+        location: locationSelect.value,
+        phone: phoneInput.value.trim() || '06760-12321',
+        skipEstablished: dontShowCheck.checked,
+        muted: audioPlayer.isMuted()
+      };
+      writeJson(STORAGE.dialupPrefs, prefs);
     }
-    button.addEventListener('click', function() {
-      if (busy) return;
+
+    function updateMuteButton() {
+      var isMuted = audioPlayer.isMuted();
+      muteBtn.textContent = isMuted ? 'Geluid: Uit' : 'Geluid: Aan';
+      muteBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
+    }
+
+    function setLeds(active) {
+      Object.keys(leds).forEach(function(key) {
+        if (leds[key]) leds[key].classList.toggle('is-on', active.indexOf(key) !== -1);
+      });
+    }
+
+    function formatDuration(totalSeconds) {
+      var hours = Math.floor(totalSeconds / 3600);
+      var minutes = Math.floor((totalSeconds % 3600) / 60);
+      var seconds = totalSeconds % 60;
+      return String(hours).padStart(3, '0') + ':' + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+    }
+
+    function formatBytes(value) {
+      return value.toLocaleString('nl-NL');
+    }
+
+    function formatClock() {
+      var now = new Date();
+      return String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    }
+
+    function setTrayIconFile(fileName) {
+      var src = DIALUP_ICONS + fileName;
+      if (trayImg) trayImg.src = src;
+      if (miniTrayIcon) miniTrayIcon.src = src;
+      if (statusMiniIcon) statusMiniIcon.src = src;
+    }
+
+    function updateTaskbarTitle(title) {
+      var tbBtn = document.querySelector('.taskbar-window-btn[data-window="dialup-window"]');
+      if (!tbBtn) return;
+      tbBtn.setAttribute('aria-label', title);
+      var label = tbBtn.querySelector('span');
+      if (label) label.textContent = title;
+    }
+
+    function setScreen(name) {
+      activeScreen = name;
+      win.dataset.screen = name;
+      Object.keys(screens).forEach(function(key) {
+        if (screens[key]) screens[key].hidden = key !== name;
+      });
+      var meta = screenMeta[name] || screenMeta.connect;
+      if (titleText) titleText.textContent = meta.title;
+      win.setAttribute('data-context-help', meta.help);
+      updateTaskbarTitle(meta.title);
+      if (miniTrayClock) miniTrayClock.textContent = formatClock();
+    }
+
+    function updateStats() {
+      var elapsed = connectedSince ? Math.max(0, Math.floor((Date.now() - connectedSince) / 1000)) : 0;
+      if (speedEl) speedEl.textContent = speedBps;
+      if (durationEl) durationEl.textContent = formatDuration(elapsed);
+      if (rxEl) rxEl.textContent = formatBytes(bytesRx);
+      if (txEl) txEl.textContent = formatBytes(bytesTx);
+      if (miniTrayClock) miniTrayClock.textContent = formatClock();
+      if (trayBtn) {
+        trayBtn.title = 'Verbonden met Internet (' + speedBps + ') — Ontvangen: ' + formatBytes(bytesRx) + ' bytes | Verzonden: ' + formatBytes(bytesTx) + ' bytes';
+      }
+    }
+
+    function clearDialTimers() {
+      dialTimers.forEach(function(id) { window.clearTimeout(id); });
+      dialTimers = [];
+    }
+
+    function stopConnectedLoops() {
+      if (clockTimer) {
+        window.clearInterval(clockTimer);
+        clockTimer = null;
+      }
+      if (blinkTimer) {
+        window.clearInterval(blinkTimer);
+        blinkTimer = null;
+      }
+    }
+
+    function startConnectedLoops() {
+      stopConnectedLoops();
+      if (!connectedSince) connectedSince = Date.now();
+      if (bytesRx === 0) bytesRx = 2480;
+      if (bytesTx === 0) bytesTx = 1140;
+      updateStats();
+
+      var pattern = ['tray_ontvangen.png', 'tray_beide.png', 'tray_rust.png', 'tray_verzenden.png', 'tray_ontvangen.png', 'tray_rust.png'];
+      var step = 0;
+
+      blinkTimer = window.setInterval(function() {
+        if (!connected) return;
+        var frame = pattern[step % pattern.length];
+        step += 1;
+        if (frame === 'tray_ontvangen.png') {
+          bytesRx += 128 + Math.floor(Math.random() * 512);
+        } else if (frame === 'tray_verzenden.png') {
+          bytesTx += 64 + Math.floor(Math.random() * 240);
+        } else if (frame === 'tray_beide.png') {
+          bytesRx += 256 + Math.floor(Math.random() * 768);
+          bytesTx += 96 + Math.floor(Math.random() * 320);
+        }
+        setTrayIconFile(frame);
+        if (rxEl) rxEl.textContent = formatBytes(bytesRx);
+        if (txEl) txEl.textContent = formatBytes(bytesTx);
+      }, 280);
+
+      clockTimer = window.setInterval(function() {
+        if (!connected) return;
+        updateStats();
+      }, 1000);
+    }
+
+    function syncConnectedVisuals() {
+      document.body.classList.toggle('dialup-connected', connected);
+      if (trayBtn) trayBtn.hidden = !connected;
       if (connected) {
-        connected = false;
-        writeJson(STORAGE.dialup, false);
-        render();
+        startConnectedLoops();
+      } else {
+        stopConnectedLoops();
+        connectedSince = null;
+        bytesRx = 0;
+        bytesTx = 0;
+        setTrayIconFile('tray_rust.png');
+        updateStats();
+      }
+    }
+
+    function setProgress(percent, text, activeLeds) {
+      if (statusEl) statusEl.textContent = text;
+      if (bar) bar.style.width = percent + '%';
+      if (track) track.setAttribute('aria-valuenow', String(percent));
+      setLeds(activeLeds);
+    }
+
+    function abortDialing(returnToConnect) {
+      clearDialTimers();
+      audioPlayer.stop();
+      busy = false;
+      connectBtn.disabled = false;
+      setLeds([]);
+      setProgress(0, 'Verbinding geannuleerd.', []);
+      if (returnToConnect) setScreen('connect');
+    }
+
+    function startDialing() {
+      if (busy) return;
+      savePrefs();
+      busy = true;
+      connectBtn.disabled = true;
+      var dialNumber = phoneInput.value.trim() || '06760-12321';
+      setScreen('dialing');
+      setProgress(12, 'Modem wordt geïnitialiseerd...', ['oh']);
+      audioPlayer.start();
+
+      var steps = [
+        { delay: 650, pct: 36, text: 'Bezig met kiezen van ' + dialNumber + '...', leds: ['oh', 'tx'] },
+        { delay: 1550, pct: 68, text: 'Gebruikersnaam en wachtwoord worden gecontroleerd...', leds: ['oh', 'tx', 'rx'] },
+        { delay: 2450, pct: 92, text: 'Aanmelden bij het netwerk...', leds: ['oh', 'tx', 'rx', 'cd'] }
+      ];
+
+      steps.forEach(function(step) {
+        dialTimers.push(window.setTimeout(function() {
+          if (!busy) return;
+          setProgress(step.pct, step.text, step.leds);
+        }, step.delay));
+      });
+
+      dialTimers.push(window.setTimeout(function() {
+        if (!busy) return;
+        setProgress(100, 'Verbonden met Internet (56.600 bps).', ['oh', 'tx', 'rx', 'cd']);
+        busy = false;
+        connectBtn.disabled = false;
+        connected = true;
+        connectedSince = Date.now();
+        bytesRx = 2480;
+        bytesTx = 1140;
+        writeJson(STORAGE.dialup, true);
+        audioPlayer.fadeOut();
+        syncConnectedVisuals();
+        if (prefs.skipEstablished) {
+          setScreen('status');
+          if (statusOkBtn) statusOkBtn.focus();
+        } else {
+          setScreen('established');
+          if (establishedCloseBtn) establishedCloseBtn.focus();
+        }
+      }, 3300));
+    }
+
+    function disconnect() {
+      clearDialTimers();
+      audioPlayer.stop();
+      busy = false;
+      connected = false;
+      connectBtn.disabled = false;
+      writeJson(STORAGE.dialup, false);
+      syncConnectedVisuals();
+      setScreen('connect');
+      closeWindow(win);
+    }
+
+    function openStatusWindow() {
+      if (!connected) {
+        setScreen('connect');
+        showWindow('dialup-window');
         return;
       }
-      busy = true;
-      button.disabled = true;
-      playModemSound();
-      var steps = [
-        ['Modem wordt geïnitialiseerd...', 20], ['Nummer wordt gekozen...', 45], ['Gebruikersnaam en wachtwoord worden gecontroleerd...', 72], ['Aanmelden bij het netwerk...', 90]
-      ];
-      steps.forEach(function(step, index) {
-        window.setTimeout(function() { status.textContent = step[0]; bar.style.width = step[1] + '%'; }, index * 550);
-      });
-      window.setTimeout(function() {
-        connected = true;
-        busy = false;
-        button.disabled = false;
-        writeJson(STORAGE.dialup, true);
-        render();
-      }, steps.length * 550);
+      setScreen('status');
+      updateStats();
+      showWindow('dialup-window');
+      if (statusOkBtn) statusOkBtn.focus();
+    }
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      startDialing();
     });
-    render();
+
+    locationSelect.addEventListener('change', function() {
+      var mapped = locationPhones[locationSelect.value];
+      if (mapped) phoneInput.value = mapped;
+      savePrefs();
+    });
+
+    [userInput, phoneInput, savePass].forEach(function(field) {
+      field.addEventListener('change', savePrefs);
+    });
+
+    muteBtn.addEventListener('click', function() {
+      audioPlayer.setMuted(!audioPlayer.isMuted());
+      updateMuteButton();
+      savePrefs();
+    });
+
+    cancelDialBtn.addEventListener('click', function() {
+      abortDialing(true);
+    });
+
+    dontShowCheck.addEventListener('change', savePrefs);
+
+    establishedCloseBtn.addEventListener('click', function() {
+      savePrefs();
+      closeWindow(win);
+    });
+
+    moreInfoBtn.addEventListener('click', function() {
+      savePrefs();
+      setScreen('status');
+      updateStats();
+      if (statusOkBtn) statusOkBtn.focus();
+    });
+
+    statusOkBtn.addEventListener('click', function() {
+      closeWindow(win);
+    });
+
+    disconnectBtn.addEventListener('click', function() {
+      disconnect();
+    });
+
+    if (trayBtn) {
+      trayBtn.addEventListener('dblclick', function() {
+        openStatusWindow();
+      });
+      trayBtn.addEventListener('click', function() {
+        if (window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 768) {
+          openStatusWindow();
+        }
+      });
+      trayBtn.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openStatusWindow();
+        }
+      });
+    }
+
+    var observer = new MutationObserver(function() {
+      var isHidden = win.classList.contains('hidden');
+      if (isHidden) {
+        if (busy) abortDialing(true);
+        return;
+      }
+      if (connected && activeScreen === 'connect') {
+        setScreen('status');
+        updateStats();
+      } else if (!connected && !busy && activeScreen !== 'connect') {
+        setScreen('connect');
+      } else {
+        updateTaskbarTitle((screenMeta[activeScreen] || screenMeta.connect).title);
+      }
+    });
+    observer.observe(win, { attributes: true, attributeFilter: ['class'] });
+
+    updateMuteButton();
+    setScreen(connected ? 'status' : 'connect');
+    syncConnectedVisuals();
   }
 
   function initRunDialog() {
@@ -619,7 +1201,8 @@
       calc: 'calculator-window', 'calc.exe': 'calculator-window',
       command: 'command-window', 'command.com': 'command-window', cmd: 'command-window',
       winver: 'winver-window', mnrv: 'about-window', explorer: 'computer-window',
-      doom: 'doom-window', 'doom.exe': 'doom-window', freedoom: 'doom-window'
+      doom: 'doom-window', 'doom.exe': 'doom-window', freedoom: 'doom-window',
+      dialup: 'dialup-window', inbellen: 'dialup-window'
     };
     form.addEventListener('submit', function(event) {
       event.preventDefault();

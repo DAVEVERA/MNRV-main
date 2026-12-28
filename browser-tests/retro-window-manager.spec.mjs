@@ -205,12 +205,41 @@ test('Rob shortcut selects on one click and opens rob.mnrv.nl on double click', 
   await expect(page).toHaveURL('https://rob.mnrv.nl/');
 });
 
-test('Dial-Up Networking completes the connection sequence', async ({ page }) => {
+test('Dial-Up Networking completes the full 4-screen Win95 flow and blinking tray lifecycle', async ({ page }) => {
   await openRetro(page);
-  await openDesktopWindow(page, 'Inbelverbinding');
+  const dialupIcon = page.locator('#retro-dialup-icon');
+  await expect(dialupIcon.locator('img')).toHaveAttribute('src', /dialup_connection\/iconen\/modem_32\.png/);
+  await expect(dialupIcon.locator('img')).toHaveJSProperty('complete', true);
+  await dialupIcon.dblclick();
+
+  await expect(page.locator('#dialup-screen-connect')).toBeVisible();
+  await expect(page.locator('#dialup-title-text')).toHaveText('Verbinding maken');
   await page.locator('#dialup-connect').click();
-  await expect(page.locator('#dialup-status')).toHaveText('Verbonden met MNRV Net op 56.000 bps.', { timeout: 5_000 });
+
+  await expect(page.locator('#dialup-screen-dialing')).toBeVisible();
+  await expect(page.locator('#dialup-title-text')).toHaveText('Verbinding maken met Internet');
   await expect(page.locator('#dialup-progress-bar')).toHaveCSS('width', /\d+/);
+
+  await expect(page.locator('#dialup-screen-established')).toBeVisible({ timeout: 6_000 });
+  await expect(page.locator('#dialup-title-text')).toHaveText('Verbinding tot stand gebracht');
+  await expect(page.locator('#dialup-tray-btn')).toBeVisible();
+
+  await page.locator('#dialup-more-info').click();
+  await expect(page.locator('#dialup-screen-status')).toBeVisible();
+  await expect(page.locator('#dialup-title-text')).toHaveText('Verbonden met Internet');
+  await expect(page.locator('#dialup-speed')).toHaveText('56.600 bps');
+  await expect(page.locator('#dialup-duration')).toHaveText(/\d{3}:\d{2}:\d{2}/);
+
+  await page.locator('#dialup-status-ok').click();
+  await expect(page.locator('#dialup-window')).toBeHidden();
+  await expect(page.locator('#dialup-tray-btn')).toBeVisible();
+
+  await page.locator('#dialup-tray-btn').dblclick();
+  await expect(page.locator('#dialup-screen-status')).toBeVisible();
+
+  await page.locator('#dialup-disconnect').click();
+  await expect(page.locator('#dialup-window')).toBeHidden();
+  await expect(page.locator('#dialup-tray-btn')).toBeHidden();
 });
 
 test('Paint changes the canvas when the visitor draws', async ({ page }) => {

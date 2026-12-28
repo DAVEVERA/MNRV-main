@@ -78,3 +78,19 @@ test('Freedoom is installed as a managed retro desktop application', () => {
   assert.match(doomPlayer, /\.\.\/freedoom1\.wad/);
   assert.match(doomPlayer, /doom-wasm-pwa\/tree\/a77edfd8bbc7/);
 });
+
+test('Dial-Up Networking uses authentic modem icon, 4 Dutch screens, sound, and blinking tray icon', () => {
+  assert.match(apps, /dialup_connection\/iconen\//);
+  assert.match(apps, /modem_32.png/);
+  assert.match(apps, /dialup_connection\/modemdialup\.mp3/);
+  assert.match(apps, /id="dialup-screen-connect"/);
+  assert.match(apps, /id="dialup-screen-dialing"/);
+  assert.match(apps, /id="dialup-screen-established"/);
+  assert.match(apps, /id="dialup-screen-status"/);
+  assert.match(apps, /dialup-tray-btn/);
+  assert.match(apps, /tray_ontvangen.png/);
+  assert.match(apps, /tray_verzenden.png/);
+  assert.match(apps, /tray_beide.png/);
+  assert.match(appCss, /.dialup-tray-btn/);
+  assert.match(appCss, /.dialup-minitray/);
+});
