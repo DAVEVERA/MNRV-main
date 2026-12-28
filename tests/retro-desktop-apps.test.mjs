@@ -66,7 +66,7 @@ test('start menu social links point at real destinations', () => {
   assert.doesNotMatch(index, /href="#"[^>]*>WhatsApp/);
 });
 
-test('Freedoom is installed as a managed retro desktop application', () => {
+test('DOOM is installed as a managed retro desktop application and Patience replaces FreeCell', () => {
   assert.match(index, /data-window="doom-window"/);
   assert.match(index, /id="doom-window"/);
   assert.match(index, /data-window-src="components\/doom\/player\/index\.html"/);
@@ -77,6 +77,8 @@ test('Freedoom is installed as a managed retro desktop application', () => {
   assert.match(doomPlayer, /websockets-doom\.js/);
   assert.match(doomPlayer, /\.\.\/freedoom1\.wad/);
   assert.match(doomPlayer, /doom-wasm-pwa\/tree\/a77edfd8bbc7/);
+  assert.match(index, /<span class="icon-label">DOOM<\/span>/);
+  assert.match(index, /<span class="icon-label">Patience<\/span>/);
 });
 
 test('Dial-Up Networking uses authentic modem icon, 4 Dutch screens, sound, and blinking tray icon', () => {

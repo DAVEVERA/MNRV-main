@@ -40,7 +40,7 @@
 	|  http://www.opensource.org/licenses/mit-license.php
 	|  ******************************************************************************/
 	-->
-	<title>Freecell-JS :: Online/Offline Freecell Solitaire Card Game</title>
+	<title>Patience :: MNRV</title>
 	<link rel="icon" href="img/favicon.png">
 	<link rel="apple-touch-icon" href="img/favicon.png">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -772,7 +772,7 @@
 		<div class="fc-window" id="freecell-window">
 			<div class="fc-titlebar">
 				<img class="fc-titlebar-icon" src="img/favicon.png" alt="" draggable="false">
-				<span class="fc-titlebar-title">FreeCell</span>
+				<span class="fc-titlebar-title">Patience</span>
 				<div class="fc-titlebar-buttons">
 					<button class="win-titlebar-btn min-btn" type="button" title="Minimaliseren" onclick="minimizeFreecellWindow()">_</button>
 					<button class="win-titlebar-btn max-btn" type="button" title="Maximaliseren" onclick="toggleFreecellMaximize()">&#9633;</button>
@@ -784,7 +784,7 @@
 				<button type="button" onclick="handleOptionsOpen()">Opties</button>
 				<button type="button" onclick="handleRetroHelp()">Help</button>
 			</div>
-			<div class="fc-hud" aria-label="FreeCell status">
+			<div class="fc-hud" aria-label="Patience status">
 				<div class="fc-hud-card">
 					<span class="fc-hud-label">Foundation</span>
 					<strong id="fc-foundation-count">0/52</strong>
@@ -811,7 +811,7 @@
 		<div class="fc-start-panel">
 			<img class="fc-start-icon" src="img/favicon.png" alt="" draggable="false">
 			<div>
-				<div class="title">FreeCell</div>
+				<div class="title">Patience</div>
 				<p class="fc-start-copy">Bouw alle vier suits op naar de foundation. Sleep kaarten of dubbeltik een topkaart naar een vrij vak.</p>
 			</div>
 		</div>
@@ -847,7 +847,7 @@
 	</div>
 
 	<div id="dialogHelp" style="display:none">
-		<div class="fc-help-title">FreeCell Help</div>
+		<div class="fc-help-title">Patience Help</div>
 		<p>Verplaats alle kaarten naar de vier aas-vakken. Bouw kolommen aflopend op kleurwisseling. Vrije vakken kunnen tijdelijk een kaart bewaren.</p>
 		<p>Mobiel: veeg horizontaal over de speeltafel als niet alle kolommen in beeld passen.</p>
 		<button class="coolBtn small" onclick="$('#dialogHelp').dialog('close');">OK</button>
@@ -870,7 +870,7 @@
 			</div>
 			<div id="gameTitle" style="width:10%">
 				<div><div class="red">♥</div><div class="blk">♠</div></div>
-				<div id="title">FREECELL</div>
+				<div id="title">PATIENCE</div>
 				<div><div class="blk">♣</div><div class="red">♦</div></div>
 				<button id="btnMenu" onclick="handleMenuBtn()">Menu</button>
 			</div>
@@ -896,7 +896,7 @@
 			<div class="taskbar-windows flex-1">
 				<button class="taskbar-window-btn active" id="freecell-task-btn" type="button" onclick="restoreFreecellWindow()">
 					<img src="img/favicon.png" alt="" draggable="false">
-					FreeCell
+					Patience
 				</button>
 			</div>
 			<div class="system-tray">

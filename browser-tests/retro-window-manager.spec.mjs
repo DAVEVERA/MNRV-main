@@ -86,7 +86,7 @@ test('closing Media Player stops its iframe audio', async ({ page }) => {
 test('Freedoom loads in its retro window and is destroyed on close', async ({ page }) => {
   test.setTimeout(90_000);
   await openRetro(page);
-  await openDesktopWindow(page, 'Freedoom');
+  await openDesktopWindow(page, 'DOOM');
   const win = page.locator('#doom-window');
   const frameElement = win.locator('iframe');
   await expect(win).toBeVisible();
@@ -206,6 +206,7 @@ test('Rob shortcut selects on one click and opens rob.mnrv.nl on double click', 
 });
 
 test('Dial-Up Networking completes the full 4-screen Win95 flow and blinking tray lifecycle', async ({ page }) => {
+  test.setTimeout(45_000);
   await openRetro(page);
   const dialupIcon = page.locator('#retro-dialup-icon');
   await expect(dialupIcon.locator('img')).toHaveAttribute('src', /dialup_connection\/iconen\/modem_32\.png/);
@@ -220,7 +221,8 @@ test('Dial-Up Networking completes the full 4-screen Win95 flow and blinking tra
   await expect(page.locator('#dialup-title-text')).toHaveText('Verbinding maken met Internet');
   await expect(page.locator('#dialup-progress-bar')).toHaveCSS('width', /\d+/);
 
-  await expect(page.locator('#dialup-screen-established')).toBeVisible({ timeout: 6_000 });
+  await expect(page.locator('#dialup-mute-btn')).toHaveCount(0);
+  await expect(page.locator('#dialup-screen-established')).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('#dialup-title-text')).toHaveText('Verbinding tot stand gebracht');
   await expect(page.locator('#dialup-tray-btn')).toBeVisible();
 

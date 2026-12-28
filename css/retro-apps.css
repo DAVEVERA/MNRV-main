@@ -170,7 +170,6 @@
 .dialup-led { padding: 1px 4px; font: bold 9px/1.2 "Courier New", monospace; color: #404040; background: #a8a8a8; border: 1px inset #808080; }
 .dialup-led.is-on { color: #fff; background: #008000; border-color: #004000; }
 .dialup-led[data-led="tx"].is-on { background: #c00000; border-color: #600000; }
-.dialup-mute-btn { margin-left: auto; min-width: 0; padding: 2px 7px; font-size: 10px; }
 .dialup-established-lead { margin: 0; font-size: 12px; }
 .dialup-established-info { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; margin: 4px 0; }
 .dialup-established-info p { margin: 0; line-height: 1.4; }

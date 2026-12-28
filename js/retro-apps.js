@@ -70,11 +70,11 @@
     if (!container || document.getElementById('retro-computer-icon')) return;
     container.insertAdjacentHTML('afterbegin',
       desktopIcon('Deze computer', 'computer-window', 'img/icons/computer_explorer-4.png', 'retro-computer-icon') +
-      desktopIcon('Configuratie\u00adscherm', 'control-panel-window', 'w98_DirectoryControlPanel_32x32_4.png', 'retro-control-icon') +
+      desktopIcon('Configuratie<br>scherm', 'control-panel-window', 'w98_DirectoryControlPanel_32x32_4.png', 'retro-control-icon') +
       desktopIcon('Prullenbak', 'recycle-window', 'w98_RecycleBinEmpty_32x32_4.png', 'recycle-desktop-icon') +
       desktopIcon('Kladblok', 'notepad-window', 'w98_Notepad_32x32_4.png', 'retro-notepad-icon') +
       desktopIcon('Paint', 'paint-window', 'w98_Paint_32x32_4.png', 'retro-paint-icon') +
-      desktopIcon('Inbel\u00adverbinding', 'dialup-window', DIALUP_ICONS + 'modem_32.png', 'retro-dialup-icon')
+      desktopIcon('Inbel<br>verbinding', 'dialup-window', DIALUP_ICONS + 'modem_32.png', 'retro-dialup-icon')
     );
   }
 
@@ -228,6 +228,7 @@
             </div>
           </form>
 
+          <audio id="dialup-audio" preload="auto" src="${DIALUP_AUDIO}"></audio>
           <div id="dialup-screen-dialing" class="dialup-pane" hidden>
             <div class="dialup-dialing-top">
               <img class="dialup-dialing-icon" src="${DIALUP_ICONS}kiezen_32.png" alt="" width="32" height="32" draggable="false">
@@ -239,7 +240,6 @@
                   <span class="dialup-led" data-led="tx" title="Verzenden">TX</span>
                   <span class="dialup-led" data-led="rx" title="Ontvangen">RX</span>
                   <span class="dialup-led" data-led="cd" title="Carrier Detect">CD</span>
-                  <button class="win-btn dialup-mute-btn" id="dialup-mute-btn" type="button" aria-pressed="false">Geluid: Aan</button>
                 </div>
               </div>
               <div class="dialup-dialing-actions">
@@ -644,26 +644,29 @@
     var AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return { stop: function() {} };
     var audio = new AudioContext();
+    if (audio.state === 'suspended') audio.resume().catch(function() {});
     var now = audio.currentTime;
     var closed = false;
-    [440, 620, 880, 300, 1200, 760, 2100, 1450].forEach(function(frequency, index) {
+    var notes = [425, 425, 697, 941, 770, 852, 697, 1209, 2100, 1450, 2400, 1200, 1800, 980, 2250, 1600];
+    notes.forEach(function(frequency, index) {
       var oscillator = audio.createOscillator();
       var gain = audio.createGain();
-      oscillator.type = index > 2 ? 'square' : 'sine';
+      oscillator.type = index > 7 ? 'sawtooth' : 'sine';
       oscillator.frequency.value = frequency;
-      gain.gain.setValueAtTime(0, now + index * 0.14);
-      gain.gain.linearRampToValueAtTime(0.035, now + index * 0.14 + 0.01);
-      gain.gain.linearRampToValueAtTime(0, now + index * 0.14 + 0.12);
+      var t = now + index * 0.22;
+      gain.gain.setValueAtTime(0, t);
+      gain.gain.linearRampToValueAtTime(0.16, t + 0.015);
+      gain.gain.linearRampToValueAtTime(0, t + 0.2);
       oscillator.connect(gain).connect(audio.destination);
-      oscillator.start(now + index * 0.14);
-      oscillator.stop(now + index * 0.14 + 0.13);
+      oscillator.start(t);
+      oscillator.stop(t + 0.21);
     });
     var timer = window.setTimeout(function() {
       if (!closed) {
         closed = true;
         audio.close().catch(function() {});
       }
-    }, 1600);
+    }, notes.length * 220 + 300);
     return {
       stop: function() {
         window.clearTimeout(timer);
@@ -675,16 +678,44 @@
     };
   }
 
-  function createModemAudioPlayer() {
-    var audio = null;
+  function createModemAudioPlayer(audioEl) {
+    var audio = audioEl || null;
     var fallback = null;
     var fadeTimer = null;
-    var muted = false;
+    var audioCtx = null;
+    var gainNode = null;
+    var boosted = false;
+    var BASE_GAIN = 2.6;
 
     function clearFade() {
       if (fadeTimer) {
         window.clearInterval(fadeTimer);
         fadeTimer = null;
+      }
+    }
+
+    function ensureAudioBoost() {
+      if (boosted || !audio) return;
+      var AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      try {
+        audioCtx = new AudioContext();
+        var source = audioCtx.createMediaElementSource(audio);
+        gainNode = audioCtx.createGain();
+        gainNode.gain.value = BASE_GAIN;
+        var compressor = audioCtx.createDynamicsCompressor();
+        compressor.threshold.value = -16;
+        compressor.knee.value = 18;
+        compressor.ratio.value = 6;
+        compressor.attack.value = 0.005;
+        compressor.release.value = 0.12;
+        source.connect(gainNode);
+        gainNode.connect(compressor);
+        compressor.connect(audioCtx.destination);
+        boosted = true;
+      } catch (error) {
+        audioCtx = null;
+        gainNode = null;
       }
     }
 
@@ -698,6 +729,12 @@
         try {
           audio.pause();
           audio.currentTime = 0;
+          audio.volume = 1;
+        } catch (error) {}
+      }
+      if (gainNode && audioCtx) {
+        try {
+          gainNode.gain.setValueAtTime(BASE_GAIN, audioCtx.currentTime);
         } catch (error) {}
       }
     }
@@ -709,52 +746,57 @@
         fallback = null;
       }
       if (!audio || audio.paused) return;
+      if (gainNode && audioCtx) {
+        try {
+          gainNode.gain.setValueAtTime(gainNode.gain.value, audioCtx.currentTime);
+          gainNode.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.45);
+        } catch (error) {}
+      }
       fadeTimer = window.setInterval(function() {
-        if (!audio || audio.volume <= 0.08) {
+        if (!audio || audio.volume <= 0.1) {
           stop();
           return;
         }
-        audio.volume = Math.max(0, audio.volume - 0.1);
+        audio.volume = Math.max(0, audio.volume - 0.12);
       }, 45);
-    }
-
-    function setMuted(nextMuted) {
-      muted = Boolean(nextMuted);
-      if (audio) audio.muted = muted;
-      if (muted && fallback) {
-        fallback.stop();
-        fallback = null;
-      }
     }
 
     function start() {
       stop();
-      if (muted) return;
       try {
         if (!audio) {
           audio = new Audio(DIALUP_AUDIO);
           audio.preload = 'auto';
         }
-        audio.muted = muted;
-        audio.volume = 0.7;
-        audio.currentTime = 0;
+        ensureAudioBoost();
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function() {});
+        }
+        if (gainNode && audioCtx) {
+          gainNode.gain.setValueAtTime(BASE_GAIN, audioCtx.currentTime);
+        }
+        audio.muted = false;
+        audio.volume = 1;
+        try {
+          audio.currentTime = 0.85;
+        } catch (seekError) {
+          audio.currentTime = 0;
+        }
         var playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(function() {
-            if (!muted) fallback = playModemSound();
+            fallback = playModemSound();
           });
         }
       } catch (error) {
-        if (!muted) fallback = playModemSound();
+        fallback = playModemSound();
       }
     }
 
     return {
       start: start,
       stop: stop,
-      fadeOut: fadeOut,
-      setMuted: setMuted,
-      isMuted: function() { return muted; }
+      fadeOut: fadeOut
     };
   }
 
@@ -781,17 +823,16 @@
     var statusEl = document.getElementById('dialup-status');
     var bar = document.getElementById('dialup-progress-bar');
     var track = document.getElementById('dialup-progress-track');
+    var audioEl = document.getElementById('dialup-audio');
     if (!win || !form || !connectBtn) return;
 
     injectDialupTrayIcon();
 
     var titleText = document.getElementById('dialup-title-text');
     var userInput = document.getElementById('dialup-user');
-    var passInput = document.getElementById('dialup-password');
     var savePass = document.getElementById('dialup-save-pass');
     var phoneInput = document.getElementById('dialup-phone');
     var locationSelect = document.getElementById('dialup-location');
-    var muteBtn = document.getElementById('dialup-mute-btn');
     var cancelDialBtn = document.getElementById('dialup-cancel-dial');
     var dontShowCheck = document.getElementById('dialup-dont-show');
     var establishedCloseBtn = document.getElementById('dialup-established-close');
@@ -851,28 +892,27 @@
       savePassword: true,
       location: 'Standaardlocatie',
       phone: '06760-12321',
-      skipEstablished: false,
-      muted: false
+      skipEstablished: false
     });
 
     var connected = Boolean(readJson(STORAGE.dialup, false));
     var busy = false;
     var activeScreen = 'connect';
     var dialTimers = [];
+    var ledBlinkTimer = null;
     var clockTimer = null;
     var blinkTimer = null;
     var connectedSince = null;
     var bytesRx = 0;
     var bytesTx = 0;
     var speedBps = '56.600 bps';
-    var audioPlayer = createModemAudioPlayer();
+    var audioPlayer = createModemAudioPlayer(audioEl);
 
     if (prefs.username) userInput.value = prefs.username;
     savePass.checked = prefs.savePassword !== false;
     if (prefs.location && locationPhones[prefs.location]) locationSelect.value = prefs.location;
     if (prefs.phone) phoneInput.value = prefs.phone;
     dontShowCheck.checked = Boolean(prefs.skipEstablished);
-    audioPlayer.setMuted(Boolean(prefs.muted));
 
     function savePrefs() {
       prefs = {
@@ -880,22 +920,39 @@
         savePassword: savePass.checked,
         location: locationSelect.value,
         phone: phoneInput.value.trim() || '06760-12321',
-        skipEstablished: dontShowCheck.checked,
-        muted: audioPlayer.isMuted()
+        skipEstablished: dontShowCheck.checked
       };
       writeJson(STORAGE.dialupPrefs, prefs);
-    }
-
-    function updateMuteButton() {
-      var isMuted = audioPlayer.isMuted();
-      muteBtn.textContent = isMuted ? 'Geluid: Uit' : 'Geluid: Aan';
-      muteBtn.setAttribute('aria-pressed', isMuted ? 'true' : 'false');
     }
 
     function setLeds(active) {
       Object.keys(leds).forEach(function(key) {
         if (leds[key]) leds[key].classList.toggle('is-on', active.indexOf(key) !== -1);
       });
+    }
+
+    function stopLedBlink() {
+      if (ledBlinkTimer) {
+        window.clearInterval(ledBlinkTimer);
+        ledBlinkTimer = null;
+      }
+    }
+
+    function startHandshakeLedBlink(includeCd) {
+      stopLedBlink();
+      var tick = 0;
+      ledBlinkTimer = window.setInterval(function() {
+        if (!busy) {
+          stopLedBlink();
+          return;
+        }
+        tick += 1;
+        var active = ['oh'];
+        if (tick % 2 === 0 || tick % 3 === 0) active.push('tx');
+        if (tick % 2 === 1 || tick % 4 === 0) active.push('rx');
+        if (includeCd) active.push('cd');
+        setLeds(active);
+      }, 240);
     }
 
     function formatDuration(totalSeconds) {
@@ -955,6 +1012,7 @@
     }
 
     function clearDialTimers() {
+      stopLedBlink();
       dialTimers.forEach(function(id) { window.clearTimeout(id); });
       dialTimers = [];
     }
@@ -1042,24 +1100,27 @@
       connectBtn.disabled = true;
       var dialNumber = phoneInput.value.trim() || '06760-12321';
       setScreen('dialing');
-      setProgress(12, 'Modem wordt geïnitialiseerd...', ['oh']);
+      setProgress(10, 'Modem wordt geïnitialiseerd...', ['oh']);
       audioPlayer.start();
 
       var steps = [
-        { delay: 650, pct: 36, text: 'Bezig met kiezen van ' + dialNumber + '...', leds: ['oh', 'tx'] },
-        { delay: 1550, pct: 68, text: 'Gebruikersnaam en wachtwoord worden gecontroleerd...', leds: ['oh', 'tx', 'rx'] },
-        { delay: 2450, pct: 92, text: 'Aanmelden bij het netwerk...', leds: ['oh', 'tx', 'rx', 'cd'] }
+        { delay: 2400, pct: 24, text: 'Bezig met kiezen van ' + dialNumber + '...', leds: ['oh', 'tx'], blink: false },
+        { delay: 8200, pct: 48, text: 'Wachten op antwoord van extern modem...', leds: ['oh', 'tx', 'rx'], blink: true, cd: false },
+        { delay: 14400, pct: 74, text: 'Gebruikersnaam en wachtwoord verifiëren...', leds: ['oh', 'tx', 'rx'], blink: true, cd: false },
+        { delay: 20200, pct: 92, text: 'Computer registreren op het netwerk...', leds: ['oh', 'tx', 'rx', 'cd'], blink: true, cd: true }
       ];
 
       steps.forEach(function(step) {
         dialTimers.push(window.setTimeout(function() {
           if (!busy) return;
           setProgress(step.pct, step.text, step.leds);
+          if (step.blink) startHandshakeLedBlink(Boolean(step.cd));
         }, step.delay));
       });
 
       dialTimers.push(window.setTimeout(function() {
         if (!busy) return;
+        stopLedBlink();
         setProgress(100, 'Verbonden met Internet (56.600 bps).', ['oh', 'tx', 'rx', 'cd']);
         busy = false;
         connectBtn.disabled = false;
@@ -1077,7 +1138,7 @@
           setScreen('established');
           if (establishedCloseBtn) establishedCloseBtn.focus();
         }
-      }, 3300));
+      }, 24500));
     }
 
     function disconnect() {
@@ -1117,12 +1178,6 @@
 
     [userInput, phoneInput, savePass].forEach(function(field) {
       field.addEventListener('change', savePrefs);
-    });
-
-    muteBtn.addEventListener('click', function() {
-      audioPlayer.setMuted(!audioPlayer.isMuted());
-      updateMuteButton();
-      savePrefs();
     });
 
     cancelDialBtn.addEventListener('click', function() {
@@ -1185,7 +1240,6 @@
     });
     observer.observe(win, { attributes: true, attributeFilter: ['class'] });
 
-    updateMuteButton();
     setScreen(connected ? 'status' : 'connect');
     syncConnectedVisuals();
   }
