@@ -1,7 +1,7 @@
 /* MNRV Development by Dave Vera — "Less to worry about. More to celebrate." */
 "use strict";
 
-const DEFAULT_VOICE_ID = "DYfqtQfWhbc1Z0SLiCWw"; // Thijs - Dutch Conversational AI
+const VOICES = { hij: "DYfqtQfWhbc1Z0SLiCWw", zij: "OlBRrVAItyi00MuGMbna" }; // Thijs (David) & Emma (Marleen)
 const MODEL_ID = "eleven_flash_v2_5";
 const MAX_BODY_BYTES = 2 * 1024;
 const MAX_TEXT_CHARS = 260;
@@ -118,7 +118,8 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 400, { ok: false, error: "Ongeldige tekstlengte." });
   }
 
-  const voiceId = (process.env.BUIS_VOICE_ID || DEFAULT_VOICE_ID).trim();
+  const voiceKey = body && body.voice === "zij" ? "zij" : "hij";
+  const voiceId = (voiceKey === "zij" ? process.env.MARLEEN_VOICE_ID || VOICES.zij : process.env.BUIS_VOICE_ID || VOICES.hij).trim();
   if (!/^[A-Za-z0-9]{10,40}$/.test(voiceId)) {
     return sendJson(res, 503, { ok: false, error: "Ongeldige stemconfiguratie." });
   }

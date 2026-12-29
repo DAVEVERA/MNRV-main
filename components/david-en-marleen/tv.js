@@ -55,6 +55,10 @@ export async function maakTV(M) {
   const tule = new T.TorusGeometry(.035, .014, 10, 24); tule.rotateY(Math.PI / 2); tule.translate(-.757, .085, -.15); add(tule, mZwart);
   // onderstel
   add(loft([ring(.6, .42, .03, .04), ring(.62, .44, .03, .035), ring(.62, .44, .03, 0)], 'hout').rotateX(-Math.PI / 2).translate(0, -HH - .037, .13), mPlastic);
+  // dichte bodem, anders kijk je van onderen de kast in
+  const bodem = (w, d, y, z) => { const p = new T.PlaneGeometry(w, d); p.rotateX(Math.PI / 2); p.translate(0, y, z); add(p, mPlastic); }; bodem(1.24, .88, -HH - .036, .13); bodem(HW * 2 - .03, VZ + .08, -HH + .002, (VZ - .1) / 2); { const b = new T.BufferGeometry(); b.setAttribute('position', new T.Float32BufferAttribute([-.745, -.572, -.09, .745, -.572, -.09, .655, -.503, -.81, -.655, -.503, -.81], 3)); b.setIndex([0, 2, 1, 0, 3, 2]); b.computeVertexNormals(); b.setAttribute('uv', new T.Float32BufferAttribute(8, 2)); add(b, new T.MeshStandardMaterial({ color: '#35261f', roughness: .72, side: T.DoubleSide })); }
+  // rubberen manchet waar de hals de kast in gaat
+  const rub = new T.LatheGeometry([[.4, .004], [1.17, .004], [1.165, -.012], [1.12, -.024], [1.07, -.032], [1.03, -.033], [1.0, -.026], [.985, 0]].map(([r, y]) => new T.Vector2(r, y)), 64); rub.scale(.222, 1, .198); rub.translate(0, -HH - .037, .007); rub.computeVertexNormals(); add(rub, new T.MeshStandardMaterial({ color: '#1b1a1a', roughness: .82, side: T.DoubleSide }));
   // antenne
   const top = tv.top = new T.Group(); top.position.set(0, HH, .15); g.add(top); const d = new T.SphereGeometry(.1, 36, 18, 0, Math.PI * 2, 0, Math.PI / 2); d.scale(1, .72, 1); add(d, mZwart, top); const v = new T.CylinderGeometry(.112, .118, .014, 36); v.translate(0, .007, 0); add(v, mPlastic, top);
   tv.sprieten = [-1, 1].map(s => { const h = new T.Group(); h.position.set(s * .028, .055, 0); h.rotation.z = -s * .56; top.add(h); let y = 0, par = h; const del = [];
@@ -72,19 +76,19 @@ export async function maakTV(M) {
   return tv;
 }
 // Hals: ovaal, met schuine halsspieren, adamsappel en kuiltje, bekleed met huid.
-export async function maakNek(d, ouder) {
-  const t = await tex(d); t.wrapS = T.MirroredRepeatWrapping; const nu = 72, nv = 40, p = [], uv = [], idx = [], L = [[.70, .118, .074, -.03], [.80, .122, .088, -.022], [.88, .127, .109, -.011], [.95, .125, .115, -.004], [1.09, .130, .120, 0]];
-  const G = (x, s) => Math.exp(-x * x / (2 * s * s));
-  for (let j = 0; j <= nv; j++) { const y = .70 + .39 * j / nv; let k = 0; while (k < 3 && y > L[k + 1][0]) k++; const f = (y - L[k][0]) / (L[k + 1][0] - L[k][0]), w = f * f * (3 - 2 * f), m = c => L[k][c] + (L[k + 1][c] - L[k][c]) * w;
-    for (let i = 0; i <= nu; i++) { const a = (i / nu - .5) * Math.PI * 2, spier = .30 + (y - .78) * 3.6; // a = 0 is voorkant
-      const b = 1 + .05 * G(Math.abs(a) - spier, .16) * Math.min(1, Math.max(0, (y - .80) / .08)) + .05 * G(a, .15) * G(y - .905, .022) - .075 * G(a, .2) * G(y - .80, .03) - .02 * G(Math.abs(a) - spier + .32, .12);
-      p.push(Math.sin(a) * m(1) * b * .93, y, m(3) + Math.cos(a) * m(2) * b * .93); uv.push(.5 + a / Math.PI * .62, (y - .72) / .34); } }
+export async function maakNek(d, ouder, stof) {
+  // Eén doorlopende hals: begint diep in de kraag en eindigt in de televisie, zodat er nergens een rand te zien is.
+  const t = await tex(d); t.wrapS = t.wrapT = T.MirroredRepeatWrapping; const nu = 72, nv = 60, y0 = .66, y1 = 1.24, p = [], uv = [], kl = [], idx = [], L = [[.66, .110, .080, -.004], [.80, .113, .087, .000], [.90, .121, .106, .006], [1.0, .122, .108, .004], [1.24, .124, .110, .004]];
+  const G = (x, s) => Math.exp(-x * x / (2 * s * s)), S = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+  for (let j = 0; j <= nv; j++) { const y = y0 + (y1 - y0) * j / nv; let k = 0; while (k < 3 && y > L[k + 1][0]) k++; const f = (y - L[k][0]) / (L[k + 1][0] - L[k][0]), w = f * f * (3 - 2 * f), m = c => L[k][c] + (L[k + 1][c] - L[k][c]) * w;
+    for (let i = 0; i <= nu; i++) { const a = (i / nu - .5) * Math.PI * 2, sp = .42 + (y - .80) * 2.6, b = 1 + .028 * G(Math.abs(a) - sp, .20) * S(.76, .86, y) + .03 * G(a, .17) * G(y - .925, .03) - .03 * G(a, .16) * G(y - .80, .035); // a = 0 is voorkant
+      p.push(Math.sin(a) * m(1) * b, y, m(3) + Math.cos(a) * m(2) * b); uv.push(.5 + a / Math.PI * .9, (y - y0) * 1.9); const s = 1 - .42 * S(.90, 1.05, y) - .30 * S(.84, .76, y); kl.push(s, s * .97, s * .95); } }
   for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i, b = a + nu + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new T.Float32BufferAttribute(kl, 3)); g.setIndex(idx); g.computeVertexNormals();
   // onderkant zit vast aan de romp, bovenkant draait en kantelt met de televisie mee
-  const PV = new T.Vector3(0, .855, -.02), si = [], sw = []; for (let i = 0; i < p.length; i += 3) { let w = Math.min(1, Math.max(0, (p[i + 1] - .785) / .185)); w = w * w * (3 - 2 * w); si.push(0, 1, 0, 0); sw.push(1 - w, w, 0, 0); }
+  const PV = new T.Vector3(0, .855, -.02), si = [], sw = []; for (let i = 0; i < p.length; i += 3) { const w = S(.78, .99, p[i + 1]); si.push(0, 1, 0, 0); sw.push(1 - w, w, 0, 0); }
   g.setAttribute('skinIndex', new T.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.Float32BufferAttribute(sw, 4));
-  const m = new T.SkinnedMesh(g, new T.MeshPhysicalMaterial({ map: t, color: '#e6cdc4', roughness: .58, bumpMap: t, bumpScale: 1.2, sheen: .25, sheenRoughness: .5, sheenColor: '#ff9a80', specularIntensity: .6 })); m.castShadow = m.receiveShadow = true; ouder.add(m);
+  const m = new T.SkinnedMesh(g, new T.MeshPhysicalMaterial({ map: t, vertexColors: true, color: stof.color, roughness: .58, bumpMap: t, bumpScale: 2.4, sheen: .25, sheenRoughness: .5, sheenColor: '#ff9a80', specularIntensity: .6 })); m.castShadow = true; m.receiveShadow = false; ouder.add(m); // geen harde schaduwrand op de hals, de donkerte zit zacht in de huid
   const b0 = new T.Bone(), b1 = new T.Bone(); b1.position.copy(PV); b0.add(b1); m.add(b0); m.frustumCulled = false; m.updateMatrixWorld(true); m.bind(new T.Skeleton([b0, b1])); m.top = b1; return m;
 }
 const clamp = (v, m) => Math.max(-m, Math.min(m, v));

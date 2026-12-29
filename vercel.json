@@ -30,7 +30,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "microphone=(), camera=(), clipboard-read=(self), clipboard-write=(self), geolocation=(), fullscreen=(self), display-capture=(), autoplay=(self)"
+          "value": "microphone=(self), camera=(), clipboard-read=(self), clipboard-write=(self), geolocation=(), fullscreen=(self), display-capture=(), autoplay=(self)"
         },
         {
           "key": "Content-Security-Policy",

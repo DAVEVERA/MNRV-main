@@ -130,6 +130,7 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 200, { ok: true });
   }
 
+  const wie = body.wie === "Marleen" ? "Marleen" : "David";
   const naam = cleanLine(body.naam, 120);
   const bedrijf = cleanLine(body.bedrijf, 120);
   const watRaw = Array.isArray(body.wat) ? body.wat : [];
@@ -151,8 +152,9 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 503, { ok: false, error: "E-mailservice is tijdelijk niet geconfigureerd." });
   }
 
-  const subject = `Nieuwe intake via Buis — ${naam}${bedrijf ? " (" + bedrijf + ")" : ""}`;
+  const subject = `Nieuwe intake via ${wie} — ${naam}${bedrijf ? " (" + bedrijf + ")" : ""}`;
   const rows = [
+    ["Gesproken met", wie],
     ["Naam", naam],
     ["Bedrijf", bedrijf || "-"],
     ["Project", wat.join(", ")],
@@ -169,7 +171,7 @@ module.exports = async function handler(req, res) {
     )
     .join("");
 
-  const html = `<!DOCTYPE html><html lang="nl"><body style="margin:0;padding:24px;background:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;"><div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;"><div style="background:#081526;color:#ffffff;padding:20px 24px;"><h1 style="margin:0;font-size:18px;font-weight:600;">Nieuwe projectintake via Buis</h1><p style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">mnrv.nl · Moderne route</p></div><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${htmlRows}</table><div style="padding:14px 24px;background:#f8fafc;color:#64748b;font-size:12px;">Reageer direct op deze e-mail om contact op te nemen met ${escapeHtml(naam)}.</div></div></body></html>`;
+  const html = `<!DOCTYPE html><html lang="nl"><body style="margin:0;padding:24px;background:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;"><div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;"><div style="background:#081526;color:#ffffff;padding:20px 24px;"><h1 style="margin:0;font-size:18px;font-weight:600;">Nieuwe projectintake via ${escapeHtml(wie)}</h1><p style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">mnrv.nl · Moderne route</p></div><table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">${htmlRows}</table><div style="padding:14px 24px;background:#f8fafc;color:#64748b;font-size:12px;">Reageer direct op deze e-mail om contact op te nemen met ${escapeHtml(naam)}.</div></div></body></html>`;
 
   const text = rows.map(([label, value]) => `${label}: ${value}`).join("\n");
 

@@ -23,7 +23,7 @@ test('vercel.json enforces core browser security headers and tightened CSP', () 
   assert.equal(map.get('x-content-type-options'), 'nosniff');
   assert.equal(map.get('x-frame-options'), 'SAMEORIGIN');
   assert.equal(map.get('referrer-policy'), 'strict-origin-when-cross-origin');
-  assert.match(map.get('permissions-policy') ?? '', /microphone=\(\)/);
+  assert.match(map.get('permissions-policy') ?? '', /microphone=\(self\)/);
   assert.match(map.get('permissions-policy') ?? '', /camera=\(\)/);
 
   const csp = map.get('content-security-policy') ?? '';
@@ -108,8 +108,8 @@ test('Buis 3D intake endpoints enforce origin checks, rate limits, env secrets, 
   const [ttsApi, intakeApi, buisHtml, buisJs, gitIgnore] = await Promise.all([
     read('api/buis-tts.js'),
     read('api/buis-intake.js'),
-    read('components/mnrv-intake/index.html'),
-    read('components/mnrv-intake/intake.js'),
+    read('components/david-en-marleen/index.html'),
+    read('components/david-en-marleen/intake.js'),
     read('.gitignore'),
   ]);
 
@@ -129,6 +129,8 @@ test('Buis 3D intake endpoints enforce origin checks, rate limits, env secrets, 
   assert.doesNotMatch(buisHtml, /claude/i);
   assert.doesNotMatch(buisJs, /claude/i);
   assert.match(buisJs, /\/api\/buis-tts/);
+  const interviewJs = await read('components/david-en-marleen/interview.js');
+  assert.doesNotMatch(interviewJs, /claude/i);
   assert.match(buisJs, /\/api\/buis-intake/);
 
   assert.match(vercelIgnore, /^components\/mnrv-intake\/\.env$/m);
