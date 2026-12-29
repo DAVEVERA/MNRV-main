@@ -469,21 +469,38 @@
   .television-duo {
     position: relative;
     z-index: 2;
-    padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 48px) 0;
-    scroll-margin-top: 24px;
+    padding: clamp(24px, 4vw, 56px) clamp(12px, 3.5vw, 48px) 0;
+    scroll-margin-top: 84px;
   }
 
   .television-duo__frame {
-    width: min(100%, 1080px);
+    width: min(100%, 1180px);
+    height: clamp(620px, 78vh, 820px);
     margin: 0 auto;
     overflow: hidden;
-    border-radius: clamp(12px, 2vw, 24px);
+    border-radius: clamp(16px, 2vw, 28px);
+    background: radial-gradient(circle at 50% 36%, #e6e1dc 0, #cfc9c4 48%, #bdb6b0 100%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 24px 64px rgba(10, 15, 28, 0.14);
   }
 
-  .television-duo__image {
+  .buis-intake-frame {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    border: 0;
+    background: transparent;
+  }
+
+  @media (max-width: 768px) {
+    .television-duo {
+      padding: 16px 10px 0;
+      scroll-margin-top: 68px;
+    }
+    .television-duo__frame {
+      height: clamp(640px, 84svh, 780px);
+      border-radius: 18px;
+    }
   }
 
   .television-duo + .diensten {
@@ -1198,7 +1215,7 @@
   <a href="#" class="nav-logo" aria-label="MNRV">
     <img src="img/MNRV_logos/seasonal/christmas_logo-transparent.webp" alt="MNRV">
   </a>
-  <a href="#contact" class="nav-cta">Start project</a>
+  <a href="#televisiehoofden" class="nav-cta">Start project</a>
 </nav>
 
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -1313,10 +1330,16 @@
   </div>
 </section>
 
-<section class="television-duo" id="televisiehoofden" aria-label="De twee televisiehoofden">
-  <figure class="television-duo__frame">
-    <img class="television-duo__image" src="/assets/img/televisiehoofden.png" alt="Twee metalen robots met televisiehoofden kijken elkaar aan; de kleinste staat op een krukje." width="1672" height="941" loading="lazy" decoding="async">
-  </figure>
+<section class="television-duo" id="televisiehoofden" aria-label="Interactieve intake met Buis">
+  <div class="television-duo__frame">
+    <iframe
+      class="buis-intake-frame"
+      src="/components/mnrv-intake/index.html"
+      title="MNRV interactieve intake met Buis"
+      allow="autoplay; accelerometer; gyroscope"
+      loading="eager"
+    ></iframe>
+  </div>
 </section>
 
 <!-- DIENSTEN -->

@@ -26,3 +26,7 @@ assets/video/Magic_words_transparant.mov
 dialup_connection/code
 dialup_connection/originele_schermen
 dialup_connection/schermen_nederlands
+**/.env
+**/.env.*
+components/mnrv-intake/.env
+components/mnrv-intake/losse-modellen

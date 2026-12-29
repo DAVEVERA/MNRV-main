@@ -26,6 +26,7 @@ test('modern route places the television duo between the hero and services', () 
   );
   assert.match(html, /<section\s+class="hero">[\s\S]*?<h1\s+class="hero-title">Verbinden doet versnellen\.<\/h1>/);
   assert.match(html, /<section\s+class="hero">[\s\S]*?class="hero-portret-img"/);
+  assert.match(html, /<section\s+class="television-duo"[^>]*>[\s\S]*?src="\/components\/mnrv-intake\/index\.html"/);
 });
 
 test('navbar remains transparent instead of changing on scroll', () => {

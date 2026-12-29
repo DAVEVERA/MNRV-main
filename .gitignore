@@ -17,3 +17,7 @@ __pycache__/
 assets/img/bjjhjkhkjhgkj.mp4
 DOOM/DOOM.zip
 assets/video/Magic_words_transparant.mov
+**/.env
+**/.env.*
+components/mnrv-intake/.env
+components/mnrv-intake/losse-modellen

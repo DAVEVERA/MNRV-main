@@ -33,9 +33,10 @@ test('vercel.json enforces core browser security headers and tightened CSP', () 
   assert.doesNotMatch(csp, /unpkg\.com|supabase\.co|elevenlabs\.io|livekit\.cloud|challenges\.cloudflare\.com/i);
 });
 
-test('removed LAVA, intake/contact forms, Supabase, and API backend are completely gone', () => {
+test('removed LAVA, legacy intake/contact forms, and Supabase are completely gone', () => {
   for (const removed of [
-    'api',
+    'api/lava',
+    'api/send-intake-mail.js',
     'supabase',
     'contact.html',
     'intakeformulier.html',
@@ -101,4 +102,35 @@ test('FreeCell uses patched jQuery 3.7.1 + jQuery UI 1.14.1 without legacy vulne
   assert.match(fcHtml, /js\/jquery-ui-1\.14\.1\/jquery-ui\.min\.js/);
   assert.equal(existsSync(new URL('freecell/js/jquery-3.0.0.min.js', root)), false);
   assert.equal(existsSync(new URL('freecell/js/jquery-ui-1.11.4', root)), false);
+});
+
+test('Buis 3D intake endpoints enforce origin checks, rate limits, env secrets, and target info@mnrv.nl', async () => {
+  const [ttsApi, intakeApi, buisHtml, buisJs, gitIgnore] = await Promise.all([
+    read('api/buis-tts.js'),
+    read('api/buis-intake.js'),
+    read('components/mnrv-intake/index.html'),
+    read('components/mnrv-intake/intake.js'),
+    read('.gitignore'),
+  ]);
+
+  assert.match(ttsApi, /isAllowedOrigin/);
+  assert.match(ttsApi, /checkRateLimit/);
+  assert.match(ttsApi, /process\.env\.ELEVENLABS_API_KEY/);
+  assert.doesNotMatch(ttsApi, /sk_[a-zA-Z0-9]{20,}/);
+
+  assert.match(intakeApi, /isAllowedOrigin/);
+  assert.match(intakeApi, /checkRateLimit/);
+  assert.match(intakeApi, /process\.env\.RESEND_API_KEY/);
+  assert.match(intakeApi, /TARGET_EMAIL\s*=\s*"info@mnrv\.nl"/);
+  assert.match(intakeApi, /escapeHtml/);
+
+  assert.match(buisHtml, /<script[^>]+src="\/js\/site-guard\.js"/);
+  assert.match(buisHtml, /<meta\s+name="author"\s+content="MNRV Development by Dave Vera">/i);
+  assert.doesNotMatch(buisHtml, /claude/i);
+  assert.doesNotMatch(buisJs, /claude/i);
+  assert.match(buisJs, /\/api\/buis-tts/);
+  assert.match(buisJs, /\/api\/buis-intake/);
+
+  assert.match(vercelIgnore, /^components\/mnrv-intake\/\.env$/m);
+  assert.match(gitIgnore, /^components\/mnrv-intake\/\.env$/m);
 });
