@@ -5,7 +5,10 @@
   "author": "MNRV Development by Dave Vera",
   "license": "UNLICENSED",
   "scripts": {
+    "build": "node scripts/generate-service-pages.mjs",
     "build:services": "node scripts/generate-service-pages.mjs",
+    "check:ai": "node scripts/check-ai-discovery.mjs",
+    "test:ai-browser": "playwright test browser-tests/ai-showcase.spec.mjs --config=playwright.config.mjs",
     "test": "node --test",
     "test:retro-browser": "playwright test browser-tests/retro-window-manager.spec.mjs --config=playwright.config.mjs"
   },

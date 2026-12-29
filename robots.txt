@@ -1,4 +1,6 @@
 # robots.txt for mnrv.nl
+# Openbare pagina's zijn toegankelijk voor zoekcrawlers, waaronder OAI-SearchBot.
+# AI-informatie: https://mnrv.nl/llms.txt (aanvullende index, geen crawlerregel).
 User-agent: *
 Allow: /
 

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "name": "MNRV",
+  "siteUrl": "https://mnrv.nl",
+  "description": "Eigen MNRV-inventaris voor het controleren van publieke webpagina’s en tekstversies; geen externe standaard of keurmerk.",
+  "documents": [
+    {
+      "title": "Bedrijfsprofiel",
+      "html": "/assets/mnrv.html",
+      "markdown": "/assets/mnrv.md"
+    },
+    {
+      "title": "Dienstenoverzicht",
+      "html": "/diensten/",
+      "markdown": "/diensten/index.md"
+    },
+    {
+      "title": "Websites & apps",
+      "html": "/diensten/websites-apps/",
+      "markdown": "/diensten/websites-apps/index.md"
+    },
+    {
+      "title": "Agentic AI",
+      "html": "/diensten/agentic-ai/",
+      "markdown": "/diensten/agentic-ai/index.md"
+    },
+    {
+      "title": "Maatwerk & integraties",
+      "html": "/diensten/maatwerk-integraties/",
+      "markdown": "/diensten/maatwerk-integraties/index.md"
+    },
+    {
+      "title": "Workforce automation",
+      "html": "/diensten/workforce-automation/",
+      "markdown": "/diensten/workforce-automation/index.md"
+    },
+    {
+      "title": "Reputatie-intelligentie",
+      "html": "/diensten/reputatie-intelligentie/",
+      "markdown": "/diensten/reputatie-intelligentie/index.md"
+    },
+    {
+      "title": "Kennisinfrastructuur",
+      "html": "/diensten/kennisinfrastructuur/",
+      "markdown": "/diensten/kennisinfrastructuur/index.md"
+    },
+    {
+      "title": "E-commerce & platforms",
+      "html": "/diensten/ecommerce-wordpress-shopify/",
+      "markdown": "/diensten/ecommerce-wordpress-shopify/index.md"
+    },
+    {
+      "title": "SEO & AI-vindbaarheid",
+      "html": "/diensten/seo-ai-vindbaarheid/",
+      "markdown": "/diensten/seo-ai-vindbaarheid/index.md"
+    },
+    {
+      "title": "De MNRV-aanpak voor mens en AI",
+      "html": "/ai/",
+      "markdown": "/ai/index.md"
+    }
+  ],
+  "indexes": [
+    {
+      "title": "Compacte AI-index",
+      "path": "/llms.txt"
+    },
+    {
+      "title": "Uitgebreide tekstbundel",
+      "path": "/llms-full.txt"
+    }
+  ]
+}

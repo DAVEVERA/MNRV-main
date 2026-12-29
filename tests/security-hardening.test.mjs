@@ -14,6 +14,7 @@ const [vercelRaw, vercelIgnore, pkgRaw] = await Promise.all([
 
 test('vercel.json enforces core browser security headers and tightened CSP', () => {
   const config = JSON.parse(vercelRaw);
+  assert.equal(config.buildCommand, '', 'Vercel serves committed static output without invoking excluded build scripts');
   const globalEntry = config.headers.find((h) => h.source === '/(.*)');
   assert.ok(globalEntry, 'global header rule exists');
 

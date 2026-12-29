@@ -1,0 +1,43 @@
+# MNRV
+
+> MNRV Development by Dave Vera bouwt websites, apps, e-commerceplatformen, AI-agenten, maatwerksoftware en automatisering. Deze index verwijst naar Nederlandstalige bedrijfs- en diensteninformatie op mnrv.nl.
+
+Base URL: https://mnrv.nl/
+
+De Markdown-versies bevatten de inhoud zonder scripts, animaties of navigatie. Elke tekst vermeldt de oorspronkelijke webpagina als bron. De uitgebreide bundel bevat het bedrijfsprofiel, dienstenoverzicht en alle acht diensten; portfolio en juridische documenten zijn afzonderlijk gelinkt.
+
+Prijzen, beschikbaarheid, doorlooptijden en concrete projectresultaten staan niet vast op basis van deze index. Daarvoor is bevestiging door MNRV of een specifieke projectbron nodig.
+
+## Bedrijf en contact
+
+- [MNRV bedrijfsprofiel](https://mnrv.nl/assets/mnrv.md): Identiteit, contactgegevens, website, portfolio en documenten.
+- [Dienstenoverzicht](https://mnrv.nl/diensten/index.md): Alle acht diensten en de werkwijze.
+- [Contact op de website](https://mnrv.nl/assets/mnrv.html#contact): info@mnrv.nl en +31 6 82 45 64 10.
+
+## Diensten
+
+- [Websites & apps](https://mnrv.nl/diensten/websites-apps/index.md): Conversiegerichte websites en webapps met een solide technische basis, sterke UX en ruimte voor AI.
+- [Agentic AI](https://mnrv.nl/diensten/agentic-ai/index.md): AI-agenten die niet alleen antwoorden geven, maar gecontroleerd taken uitvoeren binnen bestaande processen.
+- [Maatwerk & integraties](https://mnrv.nl/diensten/maatwerk-integraties/index.md): Maatwerksoftware en integraties die losse systemen veranderen in één betrouwbare operationele keten.
+- [Workforce automation](https://mnrv.nl/diensten/workforce-automation/index.md): Planning, capaciteit en taakverdeling verbonden in een operationeel systeem dat teams echt ondersteunt.
+- [Reputatie-intelligentie](https://mnrv.nl/diensten/reputatie-intelligentie/index.md): Reviews, sentiment en merkvermeldingen samengebracht tot signalen waarop teams gericht kunnen handelen.
+- [Kennisinfrastructuur](https://mnrv.nl/diensten/kennisinfrastructuur/index.md): Een betrouwbare kennislaag waarin medewerkers, klanten en AI-agenten dezelfde actuele bron gebruiken.
+- [E-commerce & platforms](https://mnrv.nl/diensten/ecommerce-wordpress-shopify/index.md): Bouw en migratie van WordPress, WooCommerce en Shopify met maatwerk, integraties, AI en technische SEO.
+- [SEO & AI-vindbaarheid](https://mnrv.nl/diensten/seo-ai-vindbaarheid/index.md): Technische SEO, entity SEO en contentarchitectuur voor klassieke zoekresultaten én generatieve zoekervaringen.
+
+## Verdieping en bronnen
+
+- [MNRV voor mens en AI](https://mnrv.nl/ai/index.md): Onze aanpak, publieke inventaris en uitleg over de controleerbare demonstratie.
+- [Uitgebreide tekstbundel](https://mnrv.nl/llms-full.txt): Bedrijfsprofiel en volledige diensteninformatie in één tekstbestand.
+- [Moderne website](https://mnrv.nl/assets/mnrv.html): Visuele bedrijfs- en dienstenpresentatie.
+- [Portfolio](https://mnrv.nl/portfolio.html): Projectpresentaties in HTML; geen zelfstandige onderbouwing van specifieke resultaatclaims.
+- [Sitemap](https://mnrv.nl/sitemap.xml): Canonieke webpagina's voor zoekmachines.
+- [Crawlerregels](https://mnrv.nl/robots.txt): Toegangsregels voor automatische crawlers.
+
+## Gepubliceerde documenten
+
+- [Privacyverklaring](https://mnrv.nl/assets/Documenten/MNRV_Privacyverklaring_12-06-2026.pdf): PDF zoals gepubliceerd op de website.
+- [Cookieverklaring](https://mnrv.nl/assets/Documenten/MNRV_Cookieverklaring_12-06-2026.pdf): PDF zoals gepubliceerd op de website.
+- [Algemene voorwaarden](https://mnrv.nl/assets/Documenten/MNRV_Algemene_Voorwaarden_12-06-2026.pdf): PDF zoals gepubliceerd op de website.
+- [Verwerkersovereenkomst](https://mnrv.nl/assets/Documenten/MNRV_Verwerkersovereenkomst_12-06-2026.pdf): PDF zoals gepubliceerd op de website.
+- [Service Level Agreement (SLA)](https://mnrv.nl/assets/Documenten/MNRV_SLA_06-2026.pdf): PDF zoals gepubliceerd op de website.

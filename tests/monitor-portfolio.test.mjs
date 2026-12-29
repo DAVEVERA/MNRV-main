@@ -14,14 +14,15 @@ test('modern route no longer renders the monitor-portfolio or over sections', ()
   assert.doesNotMatch(html, /href="\/assets\/mnrv\.html#over"/i);
 });
 
-test('modern route flows directly from hero to services and contact', () => {
+test('modern route places the television duo between the hero and services', () => {
   const heroIndex = html.indexOf('<section class="hero">');
+  const televisionIndex = html.indexOf('<section class="television-duo"');
   const servicesIndex = html.indexOf('<section class="diensten"');
   const contactIndex = html.indexOf('<section class="contact"');
 
   assert.ok(
-    heroIndex !== -1 && heroIndex < servicesIndex && servicesIndex < contactIndex,
-    'hero, services, and contact follow the intended order',
+    heroIndex !== -1 && heroIndex < televisionIndex && televisionIndex < servicesIndex && servicesIndex < contactIndex,
+    'hero, television duo, services, and contact follow the intended order',
   );
   assert.match(html, /<section\s+class="hero">[\s\S]*?<h1\s+class="hero-title">Verbinden doet versnellen\.<\/h1>/);
   assert.match(html, /<section\s+class="hero">[\s\S]*?class="hero-portret-img"/);

@@ -1,0 +1,757 @@
+# MNRV — bedrijfsprofiel en diensten
+
+> Uitgebreide Nederlandstalige tekstbundel. Bronpagina's staan bij elk onderdeel.
+
+## MNRV Development by Dave Vera
+
+> MNRV verbindt digitale strategie, operations, design, development en toegepaste AI. Het aanbod omvat websites, apps, e-commerce, AI-agenten, maatwerksoftware en automatisering.
+
+Bron: https://mnrv.nl/assets/mnrv.html
+
+### Identiteit
+
+- Naam: MNRV.
+- Publieke naam: MNRV Development by Dave Vera.
+- Contactpersoon: Dave Vera.
+- Website: https://mnrv.nl/.
+- Taal van de website en diensteninformatie: Nederlands.
+- Motto: Less to worry about. More to celebrate.
+
+### Diensten
+
+- [Websites & apps](https://mnrv.nl/diensten/websites-apps/index.md): Conversiegerichte websites en webapps met een solide technische basis, sterke UX en ruimte voor AI.
+- [Agentic AI](https://mnrv.nl/diensten/agentic-ai/index.md): AI-agenten die niet alleen antwoorden geven, maar gecontroleerd taken uitvoeren binnen bestaande processen.
+- [Maatwerk & integraties](https://mnrv.nl/diensten/maatwerk-integraties/index.md): Maatwerksoftware en integraties die losse systemen veranderen in één betrouwbare operationele keten.
+- [Workforce automation](https://mnrv.nl/diensten/workforce-automation/index.md): Planning, capaciteit en taakverdeling verbonden in een operationeel systeem dat teams echt ondersteunt.
+- [Reputatie-intelligentie](https://mnrv.nl/diensten/reputatie-intelligentie/index.md): Reviews, sentiment en merkvermeldingen samengebracht tot signalen waarop teams gericht kunnen handelen.
+- [Kennisinfrastructuur](https://mnrv.nl/diensten/kennisinfrastructuur/index.md): Een betrouwbare kennislaag waarin medewerkers, klanten en AI-agenten dezelfde actuele bron gebruiken.
+- [E-commerce & platforms](https://mnrv.nl/diensten/ecommerce-wordpress-shopify/index.md): Bouw en migratie van WordPress, WooCommerce en Shopify met maatwerk, integraties, AI en technische SEO.
+- [SEO & AI-vindbaarheid](https://mnrv.nl/diensten/seo-ai-vindbaarheid/index.md): Technische SEO, entity SEO en contentarchitectuur voor klassieke zoekresultaten én generatieve zoekervaringen.
+
+### Website en portfolio
+
+De [startpagina](https://mnrv.nl/) heeft een interactieve retro-omgeving. De [moderne site](https://mnrv.nl/assets/mnrv.html) en het [dienstenoverzicht](https://mnrv.nl/diensten/) geven direct toegang tot de bedrijfs- en diensteninformatie.
+
+Het [portfolio](https://mnrv.nl/portfolio.html) toont digitale projecten. De precieze bijdrage, projectstatus en eventuele resultaten moeten per project worden vastgesteld; een vermelding is geen bewijs van een specifieke prestatie of klantverklaring.
+
+### Contact
+
+- E-mail: [info@mnrv.nl](mailto:info@mnrv.nl).
+- Telefoon: [+31 6 82 45 64 10](tel:+31682456410).
+- Contact op de website: https://mnrv.nl/assets/mnrv.html#contact.
+- LinkedIn: https://www.linkedin.com/in/davevera/.
+- Instagram: https://www.instagram.com/mnrv.ai/.
+
+### Projectafspraken
+
+De dienstenpagina's beschrijven het aanbod en de aanpak. Een concrete prijs, planning, beschikbaarheid, leveringsomvang of garantie wordt rechtstreeks met MNRV afgesproken.
+
+### Documenten
+
+- [Privacyverklaring](https://mnrv.nl/assets/Documenten/MNRV_Privacyverklaring_12-06-2026.pdf): PDF zoals gepubliceerd op de website.
+- [Cookieverklaring](https://mnrv.nl/assets/Documenten/MNRV_Cookieverklaring_12-06-2026.pdf): PDF zoals gepubliceerd op de website.
+- [Algemene voorwaarden](https://mnrv.nl/assets/Documenten/MNRV_Algemene_Voorwaarden_12-06-2026.pdf): PDF zoals gepubliceerd op de website.
+- [Verwerkersovereenkomst](https://mnrv.nl/assets/Documenten/MNRV_Verwerkersovereenkomst_12-06-2026.pdf): PDF zoals gepubliceerd op de website.
+- [Service Level Agreement (SLA)](https://mnrv.nl/assets/Documenten/MNRV_SLA_06-2026.pdf): PDF zoals gepubliceerd op de website.
+
+---
+
+## Diensten van MNRV
+
+> Websites, apps, AI-agenten, maatwerksoftware, workforce automation, reputatie-intelligentie, kennisinfrastructuur, e-commerce en SEO.
+
+Bron: https://mnrv.nl/diensten/
+
+Een project kan meerdere disciplines combineren. Elke dienst beschrijft de doelgroep, aanpak, bouwstenen, expertise en veelgestelde vragen.
+
+### Websites & apps
+
+Conversiegerichte websites en webapps met een solide technische basis, sterke UX en ruimte voor AI.
+
+Voor wie: Organisaties die een nieuwe website, klantportal, configurator of webapp nodig hebben.
+
+- [Volledige tekst](https://mnrv.nl/diensten/websites-apps/index.md)
+- [Webpagina](https://mnrv.nl/diensten/websites-apps/)
+
+### Agentic AI
+
+AI-agenten die niet alleen antwoorden geven, maar gecontroleerd taken uitvoeren binnen bestaande processen.
+
+Voor wie: Teams met repeterende kennis- of processtappen die deels geautomatiseerd kunnen worden.
+
+- [Volledige tekst](https://mnrv.nl/diensten/agentic-ai/index.md)
+- [Webpagina](https://mnrv.nl/diensten/agentic-ai/)
+
+### Maatwerk & integraties
+
+Maatwerksoftware en integraties die losse systemen veranderen in één betrouwbare operationele keten.
+
+Voor wie: Organisaties met versnipperde data, handmatige overdrachten of ontbrekende functionaliteit tussen systemen.
+
+- [Volledige tekst](https://mnrv.nl/diensten/maatwerk-integraties/index.md)
+- [Webpagina](https://mnrv.nl/diensten/maatwerk-integraties/)
+
+### Workforce automation
+
+Planning, capaciteit en taakverdeling verbonden in een operationeel systeem dat teams echt ondersteunt.
+
+Voor wie: Operationele organisaties met meerdere teams, locaties, diensten, skills of fluctuerende capaciteitsvraag.
+
+- [Volledige tekst](https://mnrv.nl/diensten/workforce-automation/index.md)
+- [Webpagina](https://mnrv.nl/diensten/workforce-automation/)
+
+### Reputatie-intelligentie
+
+Reviews, sentiment en merkvermeldingen samengebracht tot signalen waarop teams gericht kunnen handelen.
+
+Voor wie: Merken met meerdere locaties, veel klantcontact of verspreide review- en feedbackbronnen.
+
+- [Volledige tekst](https://mnrv.nl/diensten/reputatie-intelligentie/index.md)
+- [Webpagina](https://mnrv.nl/diensten/reputatie-intelligentie/)
+
+### Kennisinfrastructuur
+
+Een betrouwbare kennislaag waarin medewerkers, klanten en AI-agenten dezelfde actuele bron gebruiken.
+
+Voor wie: Organisaties met veel procedures, productkennis, klantvragen of expertise verspreid over meerdere systemen.
+
+- [Volledige tekst](https://mnrv.nl/diensten/kennisinfrastructuur/index.md)
+- [Webpagina](https://mnrv.nl/diensten/kennisinfrastructuur/)
+
+### E-commerce & platforms
+
+Bouw en migratie van WordPress, WooCommerce en Shopify met maatwerk, integraties, AI en technische SEO.
+
+Voor wie: Merken die een webshop starten, herplatformen of een verouderde WordPress-, WooCommerce- of Shopify-omgeving willen vervangen.
+
+- [Volledige tekst](https://mnrv.nl/diensten/ecommerce-wordpress-shopify/index.md)
+- [Webpagina](https://mnrv.nl/diensten/ecommerce-wordpress-shopify/)
+
+### SEO & AI-vindbaarheid
+
+Technische SEO, entity SEO en contentarchitectuur voor klassieke zoekresultaten én generatieve zoekervaringen.
+
+Voor wie: Organisaties die organische groei, technische vindbaarheid en merkzichtbaarheid in generatieve zoekervaringen structureel willen verbeteren.
+
+- [Volledige tekst](https://mnrv.nl/diensten/seo-ai-vindbaarheid/index.md)
+- [Webpagina](https://mnrv.nl/diensten/seo-ai-vindbaarheid/)
+
+### Werkwijze
+
+1. Proces, gebruikers, doelen, data, systemen en risico's begrijpen.
+2. De kleinste waardevolle kern bouwen en testen met echte scenario's.
+3. Architectuur, logging, documentatie en eigenaarschap overdraagbaar maken.
+
+### Contact
+
+Beschrijf het probleem, de huidige systemen en het gewenste resultaat via [info@mnrv.nl](mailto:info@mnrv.nl) of de [contactsectie](https://mnrv.nl/assets/mnrv.html#contact).
+
+---
+
+## Websites & apps die vindbaar én schaalbaar zijn
+
+> Een digitaal product moet snel laden, logisch werken en gevonden worden. We brengen strategie, UX, development, technische SEO en AI samen in één schaalbare oplossing.
+
+Bron: https://mnrv.nl/diensten/websites-apps/
+
+Aanbieder: [MNRV Development by Dave Vera](https://mnrv.nl/assets/mnrv.html)
+
+### Voor wie
+
+Organisaties die een nieuwe website, klantportal, configurator of webapp nodig hebben.
+
+### Beoogd resultaat
+
+Een snel en onderhoudbaar platform met duidelijke gebruikersroutes en meetbare conversiepunten.
+
+### Samenwerking
+
+Strategie, ontwerp, bouw, contentstructuur, lancering en doorontwikkeling.
+
+### Van eerste klik tot werkend systeem
+
+We bouwen geen los ontwerp dat later technisch passend wordt gemaakt. Informatiearchitectuur, content, interactie, performance, toegankelijkheid en beheer worden vanaf het begin als één systeem ontworpen.
+
+Dat levert een website of applicatie op die voor bezoekers helder is, voor beheerders werkbaar blijft en voor zoekmachines en AI-systemen technisch te begrijpen is.
+
+### Wat we bouwen
+
+- **Informatiearchitectuur:** Een logische paginastructuur, navigatie en interne linkarchitectuur rond gebruikersdoelen en zoekintentie.
+- **UX & interface design:** Responsive schermen, toegankelijke interacties en consistente componenten die vertrouwen en overzicht creëren.
+- **Frontend & backend:** Een technische architectuur die past bij het product, het beheer en de verwachte groei.
+- **Performance:** Optimalisatie van afbeeldingen, fonts, scripts en rendering met Core Web Vitals als kwaliteitskader.
+- **SEO-fundament:** Metadata, canonicals, structured data, semantische HTML, sitemaps en crawlbare interne links.
+- **AI in de ervaring:** Zoeken, assistenten, aanbevelingen of automatisering waar dit aantoonbaar waarde toevoegt.
+
+### Aanpak
+
+1. **Inventarisatie:** We brengen doelen, gebruikers, content, systemen, risico’s en succescriteria samen.
+2. **Architectuur & ontwerp:** We bepalen de technische opzet, informatiehiërarchie en belangrijkste gebruikersroutes.
+3. **Bouw & integratie:** We ontwikkelen iteratief, koppelen benodigde systemen en bewaken toegankelijkheid en performance.
+4. **Lancering & verbetering:** We controleren indexeerbaarheid, analytics, formulieren en kernflows en verbeteren op basis van gebruik.
+
+### Techniek en expertise
+
+HTML5, CSS, JavaScript, React, Next.js, API-koppelingen, WCAG, Schema.org, GA4, Search Console.
+
+### Veelgestelde vragen
+
+#### Bouwen jullie zowel websites als webapps?
+
+Ja. We bouwen publieke websites, marketingplatformen, klantportalen, configurators en webapplicaties. De stack volgt uit de functionele en beheerbehoefte.
+
+#### Kunnen jullie een bestaande website vernieuwen zonder SEO-verlies?
+
+Ja. We inventariseren bestaande URL’s, metadata, interne links en organisch verkeer. Bij gewijzigde URL’s maken we een redirectplan en controleren we canonicals en sitemap voor de lancering.
+
+#### Is het ontwerp ook geschikt voor mobiel en toegankelijk gebruik?
+
+Ja. Responsive gedrag, toetsenbordbediening, contrast, semantiek en duidelijke focusstates zijn onderdeel van ontwerp en QA.
+
+#### Kunnen AI-functies later worden toegevoegd?
+
+Ja. We leggen data-, API- en componentgrenzen zo aan dat een assistent, semantische zoekfunctie of automatisering later gecontroleerd kan worden toegevoegd.
+
+### Gerelateerde diensten
+
+- [SEO & AI-vindbaarheid](https://mnrv.nl/diensten/seo-ai-vindbaarheid/index.md)
+- [Maatwerk & integraties](https://mnrv.nl/diensten/maatwerk-integraties/index.md)
+- [Agentic AI](https://mnrv.nl/diensten/agentic-ai/index.md)
+
+### Contact
+
+Bespreek doelen, bestaande systemen en gewenste scope via [info@mnrv.nl](mailto:info@mnrv.nl), [+31 6 82 45 64 10](tel:+31682456410) of de [contactsectie](https://mnrv.nl/assets/mnrv.html#contact).
+
+---
+
+## Agentic AI & autonome assistenten
+
+> Van chatbot naar handelende assistent. We ontwerpen AI-agenten die informatie ophalen, tools gebruiken en taken afronden binnen duidelijke bevoegdheden en controlepunten.
+
+Bron: https://mnrv.nl/diensten/agentic-ai/
+
+Aanbieder: [MNRV Development by Dave Vera](https://mnrv.nl/assets/mnrv.html)
+
+### Voor wie
+
+Teams met repeterende kennis- of processtappen die deels geautomatiseerd kunnen worden.
+
+### Beoogd resultaat
+
+Een begrensde AI-assistent die taken uitvoert, keuzes uitlegt en tijdig om menselijke beoordeling vraagt.
+
+### Samenwerking
+
+Use-case selectie, prototype, evaluaties, integraties, governance en productiebeheer.
+
+### Autonomie met controle
+
+Een betrouwbare AI-agent bestaat uit meer dan een taalmodel en een prompt. Identiteit, context, tools, rechten, evaluaties, logging en foutafhandeling bepalen of een agent veilig in de dagelijkse operatie kan werken.
+
+We ontwerpen die volledige agentic stack: van use-case en toolcontract tot human-in-the-loop, observability en een beheerbare productervaring.
+
+### Wat we bouwen
+
+- **Agentarchitectuur:** Rollen, instructies, geheugen, contextvensters en beslisgrenzen afgestemd op de taak.
+- **Toolcontracten:** Veilige functies voor CRM, agenda, kennisbank, e-mail, planning of interne API’s.
+- **Retrieval & grounding:** RAG, bronverwijzing en contextselectie om antwoorden en acties op betrouwbare data te baseren.
+- **Guardrails:** Autorisatie, validatie, rate limits, privacyregels en expliciete bevestiging bij risicovolle acties.
+- **Evaluaties:** Testsets en scenario’s voor taakresultaat, juistheid, robuustheid, latency en kosten.
+- **Observability:** Logging, traces, feedback en foutanalyse waarmee gedrag beheersbaar blijft na lancering.
+
+### Aanpak
+
+1. **Taakselectie:** We kiezen een afgebakend proces met duidelijke input, bevoegdheden en een meetbaar resultaat.
+2. **Prototype & evaluatie:** We bouwen de kleinste werkende agent en testen deze op echte scenario’s en uitzonderingen.
+3. **Integratie & governance:** We koppelen tools, regelen toegangsrechten en definiëren menselijke controlepunten.
+4. **Productie & monitoring:** We lanceren gecontroleerd, volgen prestaties en verbeteren prompts, tools en evaluaties.
+
+### Techniek en expertise
+
+LLM orchestration, RAG, Function calling, MCP, Vector search, Prompt engineering, Evals, Tracing, PII-controls, Voice AI.
+
+### Veelgestelde vragen
+
+#### Wat is het verschil tussen een chatbot en een AI-agent?
+
+Een chatbot beantwoordt vooral vragen. Een agent kan binnen vastgelegde rechten ook tools gebruiken, gegevens ophalen, stappen plannen en een taak uitvoeren.
+
+#### Kan een agent zelfstandig beslissingen nemen?
+
+Alleen binnen expliciet vastgelegde grenzen. Voor gevoelige, financiële of onomkeerbare acties ontwerpen we bevestiging, escalatie en menselijke controle.
+
+#### Hoe voorkomen jullie hallucinaties?
+
+We beperken open context, gebruiken betrouwbare bronnen, valideren toolinput en output en testen met vaste evaluaties. Volledige foutloosheid is niet realistisch; beheersbaarheid wel.
+
+#### Kunnen jullie een agent koppelen aan onze bestaande systemen?
+
+Ja, als die systemen een geschikte API, database-interface of gecontroleerde automatiseringslaag bieden. We beoordelen eerst rechten, datakwaliteit en foutscenario’s.
+
+### Gerelateerde diensten
+
+- [Kennisinfrastructuur](https://mnrv.nl/diensten/kennisinfrastructuur/index.md)
+- [Maatwerk & integraties](https://mnrv.nl/diensten/maatwerk-integraties/index.md)
+- [Workforce automation](https://mnrv.nl/diensten/workforce-automation/index.md)
+
+### Contact
+
+Bespreek doelen, bestaande systemen en gewenste scope via [info@mnrv.nl](mailto:info@mnrv.nl), [+31 6 82 45 64 10](tel:+31682456410) of de [contactsectie](https://mnrv.nl/assets/mnrv.html#contact).
+
+---
+
+## Maatwerk software & systeemintegraties
+
+> Wanneer standaardsoftware niet genoeg samenwerkt, ontwerpen we de ontbrekende laag: maatwerktools, API-koppelingen en automatiseringen die data en processen verbinden.
+
+Bron: https://mnrv.nl/diensten/maatwerk-integraties/
+
+Aanbieder: [MNRV Development by Dave Vera](https://mnrv.nl/assets/mnrv.html)
+
+### Voor wie
+
+Organisaties met versnipperde data, handmatige overdrachten of ontbrekende functionaliteit tussen systemen.
+
+### Beoogd resultaat
+
+Minder dubbele invoer, snellere processen en één controleerbare datastroom.
+
+### Samenwerking
+
+Procesanalyse, datamapping, architectuur, bouw, migratie en beheerinrichting.
+
+### Eén keten, duidelijke verantwoordelijkheden
+
+Integraties falen zelden door één API-call. Datamodellen, autorisatie, retries, idempotency, monitoring en eigenaarschap bepalen of een koppeling in de praktijk betrouwbaar blijft.
+
+We ontwerpen de integratielaag rondom het werkproces. Zo ontstaat geen verzameling scripts, maar een onderhoudbaar systeem met zichtbare status en gecontroleerde foutafhandeling.
+
+### Wat we bouwen
+
+- **Proces- en datamapping:** Een concreet overzicht van bronnen, velden, triggers, uitzonderingen en systeemeigenaarschap.
+- **API-koppelingen:** Beveiligde REST-, GraphQL- of webhookintegraties met duidelijke contracten en validatie.
+- **Interne tools:** Portalen en dashboards voor taken die niet goed in bestaande software passen.
+- **Workflow automation:** Gebeurtenisgestuurde processen met retries, statusbeheer en menselijke uitzonderingsroutes.
+- **Datamigratie:** Gecontroleerde extractie, opschoning, mapping, proefruns en reconciliatie.
+- **Monitoring:** Logs, alerts en operationele dashboards waarmee fouten zichtbaar en herstelbaar worden.
+
+### Aanpak
+
+1. **Ketenanalyse:** We volgen data en werk van bron tot eindresultaat en markeren risico’s en handmatige overdrachten.
+2. **Contract & architectuur:** We leggen datamodellen, API-contracten, autorisatie en foutgedrag vast.
+3. **Bouw & proefrun:** We ontwikkelen per integratiestap en testen met representatieve data en storingsscenario’s.
+4. **Ingebruikname:** We migreren gecontroleerd, monitoren de eerste runs en documenteren beheer en herstel.
+
+### Techniek en expertise
+
+REST, GraphQL, Webhooks, OAuth, ETL, PostgreSQL, Supabase, Firebase, Microsoft Graph, Power Automate.
+
+### Veelgestelde vragen
+
+#### Wanneer is maatwerk beter dan een standaardkoppeling?
+
+Als het proces onderscheidend is, standaardconnectors belangrijke uitzonderingen missen of betrouwbaarheid en beheer aantoonbaar meer controle vragen.
+
+#### Kunnen jullie ook oude data migreren?
+
+Ja. We maken mappings, valideren brondata, draaien proefmigraties en vergelijken aantallen en sleutelvelden vóór de definitieve overgang.
+
+#### Wat gebeurt er als een gekoppeld systeem uitvalt?
+
+We ontwerpen retries, foutstatussen en alerts. Waar nodig bewaren we gebeurtenissen tijdelijk zodat verwerking later gecontroleerd kan worden hervat.
+
+#### Documenteren jullie de integraties?
+
+Ja. We documenteren datastromen, contracten, toegangsrechten, foutcodes en beheerstappen zodat de oplossing overdraagbaar blijft.
+
+### Gerelateerde diensten
+
+- [Websites & apps](https://mnrv.nl/diensten/websites-apps/index.md)
+- [E-commerce & platforms](https://mnrv.nl/diensten/ecommerce-wordpress-shopify/index.md)
+- [Agentic AI](https://mnrv.nl/diensten/agentic-ai/index.md)
+
+### Contact
+
+Bespreek doelen, bestaande systemen en gewenste scope via [info@mnrv.nl](mailto:info@mnrv.nl), [+31 6 82 45 64 10](tel:+31682456410) of de [contactsectie](https://mnrv.nl/assets/mnrv.html#contact).
+
+---
+
+## Workforce automation & slimme planning
+
+> Van losse spreadsheets naar een samenhangende planningsketen. We bouwen tools voor capaciteit, beschikbaarheid, skills, forecasting en dagelijkse bijsturing.
+
+Bron: https://mnrv.nl/diensten/workforce-automation/
+
+Aanbieder: [MNRV Development by Dave Vera](https://mnrv.nl/assets/mnrv.html)
+
+### Voor wie
+
+Operationele organisaties met meerdere teams, locaties, diensten, skills of fluctuerende capaciteitsvraag.
+
+### Beoogd resultaat
+
+Meer inzicht in bezetting en knelpunten, minder handwerk en beter onderbouwde planningsbeslissingen.
+
+### Samenwerking
+
+Processtandaardisatie, datamodel, planner-UX, automatisering, pilot en gefaseerde invoering.
+
+### Automatiseren zonder de operatie plat te slaan
+
+Een planning is geen tabel, maar een set van afspraken, uitzonderingen en belangen. Beschikbaarheid, kwalificaties, contractregels, vraagpatronen en lokale werkwijzen moeten allemaal samenkomen.
+
+We vertalen die werkelijkheid naar een beheersbaar model. Automatisering doet het repetitieve rekenwerk; planners en teamleiders houden controle over uitzonderingen en uiteindelijke keuzes.
+
+### Wat we bouwen
+
+- **Capaciteitsmodel:** Vraag, aanbod, contracturen en productiviteit vertaald naar een controleerbaar planningsmodel.
+- **Skills-based matching:** Toewijzing op basis van kwalificaties, ervaring, beschikbaarheid en lokale regels.
+- **Forecasting:** Scenario’s en prognoses waarmee teams toekomstige onder- en overbezetting eerder zien.
+- **Planner workspace:** Een snelle interface voor publiceren, verschuiven, vergelijken en afhandelen van uitzonderingen.
+- **Medewerkerflow:** Beschikbaarheid, voorkeuren, ruilverzoeken en notificaties in een duidelijke selfservice-ervaring.
+- **Operationele dashboards:** Sturing op bezetting, open diensten, workload, afwijkingen en datakwaliteit.
+
+### Aanpak
+
+1. **Procesnormalisatie:** We onderscheiden vaste regels, lokale varianten en uitzonderingen voordat we automatiseren.
+2. **Datamodel & prototype:** We modelleren diensten, skills, beschikbaarheid en vraag en testen de kernflow met planners.
+3. **Pilot:** We starten met een afgebakend team of locatie en vergelijken uitkomsten met de bestaande werkwijze.
+4. **Gefaseerde uitrol:** We breiden uit met meetpunten, beheerrollen, training en duidelijke rollbackscenario’s.
+
+### Techniek en expertise
+
+Roster modelling, Constraint logic, Forecasting, Skills taxonomy, Role-based access, Scenario planning, Dashboards, Audit trails.
+
+### Veelgestelde vragen
+
+#### Vervangt workforce automation de planner?
+
+Nee. Het systeem automatiseert berekeningen en repeterende handelingen. De planner bewaakt context, uitzonderingen en keuzes met impact op mensen.
+
+#### Kunnen lokale teams eigen regels behouden?
+
+Ja, zolang duidelijk is welke regels centraal en welke lokaal zijn. We modelleren varianten expliciet zodat ze beheersbaar blijven.
+
+#### Kunnen jullie bestaande Excel-planningen migreren?
+
+Ja. We gebruiken ze als bron voor proces- en datamapping, maar bouwen geen één-op-één kopie van onduidelijke of tegenstrijdige logica.
+
+#### Hoe gaan jullie om met privacy?
+
+We beperken persoonsgegevens tot wat voor planning nodig is, werken met rollen en logging en stemmen bewaartermijnen en toegang af op het proces.
+
+### Gerelateerde diensten
+
+- [Maatwerk & integraties](https://mnrv.nl/diensten/maatwerk-integraties/index.md)
+- [Agentic AI](https://mnrv.nl/diensten/agentic-ai/index.md)
+- [Kennisinfrastructuur](https://mnrv.nl/diensten/kennisinfrastructuur/index.md)
+
+### Contact
+
+Bespreek doelen, bestaande systemen en gewenste scope via [info@mnrv.nl](mailto:info@mnrv.nl), [+31 6 82 45 64 10](tel:+31682456410) of de [contactsectie](https://mnrv.nl/assets/mnrv.html#contact).
+
+---
+
+## Reputatie-intelligentie & review automation
+
+> Reputatie ontstaat op reviewplatformen, in zoekresultaten en in AI-antwoorden. We bouwen systemen die signalen verzamelen, duiden en naar de juiste opvolging routeren.
+
+Bron: https://mnrv.nl/diensten/reputatie-intelligentie/
+
+Aanbieder: [MNRV Development by Dave Vera](https://mnrv.nl/assets/mnrv.html)
+
+### Voor wie
+
+Merken met meerdere locaties, veel klantcontact of verspreide review- en feedbackbronnen.
+
+### Beoogd resultaat
+
+Snellere opvolging, zichtbare patronen en beter onderbouwde verbeteracties.
+
+### Samenwerking
+
+Broninventarisatie, datamodel, classificatie, workflows, dashboards en meetkader.
+
+### Van losse melding naar bruikbare context
+
+Een sterrenscore vertelt niet waarom klanten afhaken, welke locatie structureel afwijkt of welk onderwerp reputatierisico veroorzaakt. Daarvoor moeten bronnen, thema’s, sentiment en operationele context samenkomen.
+
+We ontwerpen een reputatielaag die teams helpt prioriteren. Niet elke negatieve review is urgent en niet elk positief patroon is vanzelf zichtbaar.
+
+### Wat we bouwen
+
+- **Bronkoppelingen:** Reviews en feedback uit relevante platformen en interne kanalen in één datastroom.
+- **Classificatie:** Thema, sentiment, urgentie, locatie en product automatisch of semi-automatisch labelen.
+- **Opvolgflows:** Taken, conceptreacties en escalaties naar het team dat daadwerkelijk kan handelen.
+- **Trenddetectie:** Terugkerende onderwerpen en afwijkingen zichtbaar maken vóór ze breed escaleren.
+- **Merk- en entiteitsmonitoring:** Controleren hoe merk, aanbod en kernfeiten terugkomen in zoek- en AI-ervaringen.
+- **Managementrapportage:** KPI’s met context: volume, responstijd, thema’s, locaties en gerealiseerde verbeteracties.
+
+### Aanpak
+
+1. **Bronnen & doelen:** We bepalen welke feedbackbronnen relevant zijn en welke beslissingen het systeem moet ondersteunen.
+2. **Taxonomie:** We definiëren thema’s, urgentie, locaties en gewenste routes met voorbeelden uit de praktijk.
+3. **Automatisering:** We koppelen bronnen, classificeren signalen en bouwen opvolg- en escalatieflows.
+4. **Kalibratie:** We vergelijken automatische labels met menselijke beoordeling en verfijnen de regels en modellen.
+
+### Techniek en expertise
+
+Review APIs, Sentiment, Topic classification, Entity consistency, Alerting, Response workflows, Dashboards, Audit logging.
+
+### Veelgestelde vragen
+
+#### Schrijven jullie automatisch antwoorden op reviews?
+
+Dat kan, maar publicatie hoort bij voorkeur onder menselijke controle. We kunnen concepten genereren op basis van beleid, context en tone of voice.
+
+#### Kunnen meerdere locaties apart worden gevolgd?
+
+Ja. We modelleren locaties, teams, producten en kanalen zodat verschillen en terugkerende oorzaken zichtbaar worden.
+
+#### Wat bedoelen jullie met AI-reputatie?
+
+Dat is de manier waarop generatieve zoek- en antwoordsystemen je merk, aanbod en kernfeiten samenvatten. We volgen dit als aanvullend signaal, niet als volledig meetbare waarheid.
+
+#### Is sentimentanalyse altijd betrouwbaar?
+
+Nee. Ironie, context en taalvariatie blijven lastig. Daarom gebruiken we confidence scores, steekproeven en menselijke correctie voor belangrijke beslissingen.
+
+### Gerelateerde diensten
+
+- [SEO & AI-vindbaarheid](https://mnrv.nl/diensten/seo-ai-vindbaarheid/index.md)
+- [Kennisinfrastructuur](https://mnrv.nl/diensten/kennisinfrastructuur/index.md)
+- [Agentic AI](https://mnrv.nl/diensten/agentic-ai/index.md)
+
+### Contact
+
+Bespreek doelen, bestaande systemen en gewenste scope via [info@mnrv.nl](mailto:info@mnrv.nl), [+31 6 82 45 64 10](tel:+31682456410) of de [contactsectie](https://mnrv.nl/assets/mnrv.html#contact).
+
+---
+
+## Kennisinfrastructuur voor mens en AI
+
+> We maken verspreide documenten, processen en expertise vindbaar, beheersbaar en activeerbaar voor mensen én AI-systemen.
+
+Bron: https://mnrv.nl/diensten/kennisinfrastructuur/
+
+Aanbieder: [MNRV Development by Dave Vera](https://mnrv.nl/assets/mnrv.html)
+
+### Voor wie
+
+Organisaties met veel procedures, productkennis, klantvragen of expertise verspreid over meerdere systemen.
+
+### Beoogd resultaat
+
+Sneller betrouwbare informatie vinden en een controleerbare basis voor AI-toepassingen.
+
+### Samenwerking
+
+Kennisinventarisatie, governance, informatiearchitectuur, retrieval, interface en adoptie.
+
+### Van documentenverzameling naar bron van waarheid
+
+Kennis raakt versnipperd over mappen, chats, mailboxen en hoofden. Een zoekveld bovenop die bronnen lost veroudering, tegenspraak en onduidelijk eigenaarschap niet op.
+
+We ontwerpen een kennisinfrastructuur met bronbeheer, taxonomie, metadata, toegangsrechten en retrieval. Daardoor kan dezelfde gevalideerde kennis worden gebruikt in een portal, zoekfunctie, assistent of agent.
+
+### Wat we bouwen
+
+- **Broninventarisatie:** Inzicht in documenten, systemen, eigenaarschap, actualiteit en toegangsrechten.
+- **Taxonomie & metadata:** Een begrippenstructuur waarmee kennis consistent wordt geclassificeerd en teruggevonden.
+- **Redactie- en reviewflow:** Duidelijke status, eigenaar, revisiedatum en goedkeuring voor kritieke kennis.
+- **Semantische retrieval:** Zoeken op betekenis met filters, bronverwijzing en toegangscontrole.
+- **RAG-laag:** Gecontroleerde contextselectie voor assistenten en agenten, inclusief citaties en evaluaties.
+- **Kenniservaring:** Een toegankelijke interface voor zoeken, navigeren, bijdragen en feedback geven.
+
+### Aanpak
+
+1. **Kennislandschap:** We brengen bronnen, gebruikersvragen, risico’s en eigenaarschap in kaart.
+2. **Model & governance:** We ontwerpen taxonomie, metadata, rollen, revisies en publicatiestatussen.
+3. **Retrieval & ervaring:** We bouwen zoek- en navigatieflows en testen relevantie op echte vragen.
+4. **AI-activatie:** We koppelen gevalideerde kennis aan assistenten of agents met bronverwijzing en evaluaties.
+
+### Techniek en expertise
+
+RAG, Embeddings, Vector databases, Knowledge graphs, Taxonomy, Metadata, Access control, Content lifecycle, Evals.
+
+### Veelgestelde vragen
+
+#### Is een kennisbank hetzelfde als een map met documenten?
+
+Nee. Een kennisbank voegt structuur, eigenaarschap, actualiteit, zoekbaarheid en gebruikscontext toe. Documenten kunnen een bron zijn, maar zijn niet het eindmodel.
+
+#### Kunnen bestaande SharePoint- of Drive-documenten worden gebruikt?
+
+Ja. We kunnen bronnen ontsluiten of migreren, afhankelijk van kwaliteit, rechten en beheer. Niet alle documenten hoeven fysiek te worden verplaatst.
+
+#### Hoe weet een AI-assistent welke bron betrouwbaar is?
+
+We gebruiken status, eigenaarschap, metadata, rechten en retrievalregels. Antwoorden tonen waar mogelijk de gebruikte bron zodat gebruikers kunnen controleren.
+
+#### Hoe blijft de kennis actueel?
+
+Met expliciete eigenaren, revisiedata, reviewflows, feedback en signalen voor verouderde of conflicterende inhoud.
+
+### Gerelateerde diensten
+
+- [Agentic AI](https://mnrv.nl/diensten/agentic-ai/index.md)
+- [SEO & AI-vindbaarheid](https://mnrv.nl/diensten/seo-ai-vindbaarheid/index.md)
+- [Maatwerk & integraties](https://mnrv.nl/diensten/maatwerk-integraties/index.md)
+
+### Contact
+
+Bespreek doelen, bestaande systemen en gewenste scope via [info@mnrv.nl](mailto:info@mnrv.nl), [+31 6 82 45 64 10](tel:+31682456410) of de [contactsectie](https://mnrv.nl/assets/mnrv.html#contact).
+
+---
+
+## E-commerce, WordPress & Shopify
+
+> We bouwen en migreren commerceplatformen die productdata, content, checkout, operations en marketing verbinden — op WordPress, WooCommerce, Shopify of een passende headless architectuur.
+
+Bron: https://mnrv.nl/diensten/ecommerce-wordpress-shopify/
+
+Aanbieder: [MNRV Development by Dave Vera](https://mnrv.nl/assets/mnrv.html)
+
+### Voor wie
+
+Merken die een webshop starten, herplatformen of een verouderde WordPress-, WooCommerce- of Shopify-omgeving willen vervangen.
+
+### Beoogd resultaat
+
+Een beheersbaar commerceplatform met betrouwbare productdata, snelle klantreizen en behoud van organische waarde.
+
+### Samenwerking
+
+Platformselectie, UX, bouw, datamigratie, integraties, SEO-migratie en optimalisatie.
+
+### Het platform volgt de operatie
+
+De juiste keuze is niet automatisch WordPress of Shopify. Assortiment, contentteam, checkout, internationale groei, integraties, ownership en beheer bepalen welk platform het beste past.
+
+We begeleiden de volledige keten: selectie, informatiearchitectuur, design, bouw, catalogusmigratie, redirectplan, integraties, tracking en gecontroleerde livegang.
+
+### Wat we bouwen
+
+- **Platformselectie:** Een onderbouwde keuze tussen Shopify, WordPress/WooCommerce, headless of maatwerk op basis van processen en groei.
+- **Storefront & checkout:** Responsive categorie-, product-, zoek-, winkelwagen- en checkoutflows met duidelijke koopinformatie.
+- **Catalogusmigratie:** Producten, varianten, media, categorieën, klanten en content gecontroleerd mappen en importeren.
+- **SEO-migratie:** URL-inventarisatie, 301-redirects, canonicals, metadata, structured data en sitemap vóór livegang.
+- **Commerce-integraties:** Koppelingen met ERP, PIM, voorraad, fulfilment, betalingen, CRM, e-mail en analytics.
+- **AI-integratie:** Semantisch zoeken, productassistenten, contentondersteuning en serviceflows met guardrails en productdata als bron.
+
+### Aanpak
+
+1. **Commerce-audit:** We analyseren assortiment, content, conversie, techniek, integraties en organische landingspagina’s.
+2. **Platform & migratieplan:** We kiezen de architectuur en leggen data, redirects, tracking en overgangsmomenten vast.
+3. **Bouw & proefmigratie:** We ontwikkelen de storefront en draaien herhaalbare imports met inhoudelijke controles.
+4. **Livegang & stabilisatie:** We controleren checkout, betalingen, tracking, indexeerbaarheid, redirects en operationele overdracht.
+
+### Techniek en expertise
+
+Shopify, Shopify APIs, WordPress, WooCommerce, Headless commerce, PIM, ERP, Mollie, Product schema, Merchant feeds.
+
+### Veelgestelde vragen
+
+#### Wanneer kies ik Shopify en wanneer WooCommerce?
+
+Shopify biedt een sterk beheerd commerceplatform en voorspelbaar technisch beheer. WooCommerce geeft meer vrijheid binnen WordPress. De beste keuze hangt af van content, integraties, ownership en gewenste maatwerkruimte.
+
+#### Kunnen jullie migreren zonder organisch verkeer onnodig te verliezen?
+
+We inventariseren indexeerbare URL’s en backlinks, behouden waardevolle structuren waar mogelijk en maken een getest 301-redirectplan. Na livegang controleren we crawl- en indexeringssignalen.
+
+#### Bouwen jullie ook headless Shopify of headless WordPress?
+
+Ja, wanneer performance, meerdere kanalen of een afwijkende frontend dat rechtvaardigen. We adviseren dit niet als de extra complexiteit geen aantoonbare waarde oplevert.
+
+#### Welke AI-functies zijn bruikbaar voor een webshop?
+
+Voorbeelden zijn semantisch zoeken, productadvies, klantenservice, catalogusverrijking en interne contentondersteuning. We koppelen deze functies aan actuele productdata en duidelijke guardrails.
+
+### Gerelateerde diensten
+
+- [SEO & AI-vindbaarheid](https://mnrv.nl/diensten/seo-ai-vindbaarheid/index.md)
+- [Maatwerk & integraties](https://mnrv.nl/diensten/maatwerk-integraties/index.md)
+- [Websites & apps](https://mnrv.nl/diensten/websites-apps/index.md)
+
+### Contact
+
+Bespreek doelen, bestaande systemen en gewenste scope via [info@mnrv.nl](mailto:info@mnrv.nl), [+31 6 82 45 64 10](tel:+31682456410) of de [contactsectie](https://mnrv.nl/assets/mnrv.html#contact).
+
+---
+
+## SEO, GEO & AI-vindbaarheid
+
+> We combineren technical SEO, entity SEO, AEO, GEO en LLMO tot één praktisch programma voor crawlbaarheid, indexeerbaarheid, topical authority en zichtbaarheid in generatieve zoekervaringen.
+
+Bron: https://mnrv.nl/diensten/seo-ai-vindbaarheid/
+
+Aanbieder: [MNRV Development by Dave Vera](https://mnrv.nl/assets/mnrv.html)
+
+### Voor wie
+
+Organisaties die organische groei, technische vindbaarheid en merkzichtbaarheid in generatieve zoekervaringen structureel willen verbeteren.
+
+### Beoogd resultaat
+
+Een crawlbare site, duidelijke thematische autoriteit en content die mensen én retrievalsystemen goed kunnen interpreteren.
+
+### Samenwerking
+
+Technische audit, entiteitsmodel, contentstrategie, implementatie, monitoring en iteratie.
+
+### Geen aparte truc voor AI, wel een beter informatiesysteem
+
+GEO, AEO en LLMO zijn bruikbare markttermen, maar geen magische rankinglaag. De basis blijft: indexeerbare pagina’s, duidelijke entiteiten, sterke interne links, unieke informatie, actuele feiten en structured data die overeenkomt met zichtbare content.
+
+We vertalen dat naar een meetbare architectuur voor klassieke zoekmachines, AI Overviews, AI Mode en andere generatieve answer engines — zonder keyword stuffing of niet-onderbouwde zichtbaarheidsgaranties.
+
+Onze aanpak volgt de technische basis van Google Search en gebruikt GEO, AEO en LLMO als werktermen, niet als officiële rankingfactoren.
+
+### Wat we bouwen
+
+- **Technical SEO audit:** Indexability, rendering, statuscodes, canonicals, robots, sitemaps, Core Web Vitals en crawlbare interne links.
+- **Entity SEO:** Een consistent model voor merk, diensten, experts, locaties, producten en relaties tussen pagina’s.
+- **Topical architecture:** Pillar pages, ondersteunende content en interne linkgraphs rond zoekintentie en beslisvragen.
+- **Structured data:** JSON-LD voor Organization, Service, BreadcrumbList, Product of andere typen die zichtbaar worden ondersteund.
+- **GEO/AEO-content:** Antwoordgerichte secties, information gain, bronwaardige feiten, heldere definities en citeerbare passages.
+- **AI visibility monitoring:** Een vaste promptset en observatiemodel voor merkvermeldingen, brongebruik, factual consistency en verandering door de tijd.
+
+### Aanpak
+
+1. **Crawl & index-audit:** We meten technische toegankelijkheid, URL-signalen, templates, interne links en performance.
+2. **Entiteiten & zoekintentie:** We koppelen diensten, expertise en klantvragen aan een heldere content- en URL-architectuur.
+3. **Implementatie:** We verbeteren templates, metadata, schema, contentstructuur, interne links en sitemap.
+4. **Meting & iteratie:** We volgen Search Console, analytics, rankings, conversie en een reproduceerbare AI-visibility promptset.
+
+### Techniek en expertise
+
+Crawlability, Indexability, Canonicalization, Core Web Vitals, Schema.org, JSON-LD, Entity SEO, Topical authority, AEO, GEO, LLMO, RAG readiness.
+
+### Veelgestelde vragen
+
+#### Wat betekenen GEO, AEO en LLMO?
+
+GEO staat voor Generative Engine Optimization, AEO voor Answer Engine Optimization en LLMO voor Large Language Model Optimization. Het zijn markttermen voor content en techniek die vindbaarheid in antwoord- en generatieve systemen ondersteunen.
+
+#### Is er speciale structured data voor AI Overviews?
+
+Nee. Er is geen speciaal AI-schema nodig. Structured data moet een ondersteund type gebruiken en overeenkomen met de zichtbare pagina-inhoud.
+
+#### Heb ik een llms.txt-bestand nodig voor Google?
+
+Nee. Google geeft aan dat llms.txt niet nodig is voor zichtbaarheid in Google Search of de generatieve functies daarvan. Crawlbare, indexeerbare en nuttige webcontent blijft de basis.
+
+#### Kunnen jullie garanderen dat ChatGPT of Google mijn merk noemt?
+
+Nee. Geen bureau kan opname of ranking in generatieve antwoorden garanderen. We kunnen wel de technische toegankelijkheid, entiteitsconsistentie, informatiekwaliteit en meetbaarheid aantoonbaar verbeteren.
+
+### Gerelateerde diensten
+
+- [Websites & apps](https://mnrv.nl/diensten/websites-apps/index.md)
+- [E-commerce & platforms](https://mnrv.nl/diensten/ecommerce-wordpress-shopify/index.md)
+- [Kennisinfrastructuur](https://mnrv.nl/diensten/kennisinfrastructuur/index.md)
+
+### Contact
+
+Bespreek doelen, bestaande systemen en gewenste scope via [info@mnrv.nl](mailto:info@mnrv.nl), [+31 6 82 45 64 10](tel:+31682456410) of de [contactsectie](https://mnrv.nl/assets/mnrv.html#contact).

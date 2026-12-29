@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { generateAiShowcase } from './ai-showcase.mjs';
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputDir = path.join(rootDir, 'diensten');
@@ -410,6 +411,7 @@ function footer() {
         <ul>
           <li><a href="/assets/mnrv.html">Moderne site</a></li>
           <li><a href="/portfolio.html">Portfolio</a></li>
+          <li><a href="/ai/">MNRV voor mens en AI</a></li>
           <li><a href="/assets/mnrv.html#contact">Contact</a></li>
         </ul>
       </nav>
@@ -450,6 +452,8 @@ function documentHead({ title, description, canonical, schema }) {
   <meta name="description" content="${escapeHtml(description)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="${canonical}">
+  <link rel="describedby" href="/llms.txt" type="text/plain">
+  <link rel="alternate" type="text/markdown" href="${canonical}index.md" title="Leesbare tekstversie">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="MNRV">
@@ -767,13 +771,155 @@ ${footer()}
 `;
 }
 
+function serviceMarkdown(service) {
+  const sections = [
+    `# ${service.title}`,
+    `> ${service.lead}`,
+    `Bron: ${siteUrl}/diensten/${service.slug}/`,
+    `Aanbieder: [MNRV Development by Dave Vera](${siteUrl}/assets/mnrv.html)`,
+    `## Voor wie\n\n${service.audience}`,
+    `## Beoogd resultaat\n\n${service.result}`,
+    `## Samenwerking\n\n${service.collaboration}`,
+    `## ${service.summaryHeading}\n\n${service.summary.join('\n\n')}`,
+    ...(service.sourceNote ? [service.sourceNote] : []),
+    `## Wat we bouwen\n\n${service.deliverables.map(([title, text]) => `- **${title}:** ${text}`).join('\n')}`,
+    `## Aanpak\n\n${service.steps.map(([title, text], index) => `${index + 1}. **${title}:** ${text}`).join('\n')}`,
+    `## Techniek en expertise\n\n${service.expertise.join(', ')}.`,
+    `## Veelgestelde vragen\n\n${service.faq.map(([question, answer]) => `### ${question}\n\n${answer}`).join('\n\n')}`,
+    `## Gerelateerde diensten\n\n${service.related.map((slug) => `- [${serviceBySlug.get(slug).navTitle}](${siteUrl}/diensten/${slug}/index.md)`).join('\n')}`,
+    `## Contact\n\nBespreek doelen, bestaande systemen en gewenste scope via [info@mnrv.nl](mailto:info@mnrv.nl), [+31 6 82 45 64 10](tel:+31682456410) of de [contactsectie](${siteUrl}/assets/mnrv.html#contact).`
+  ];
+  return `${sections.join('\n\n')}\n`;
+}
+
+function companyMarkdown() {
+  return `# MNRV Development by Dave Vera
+
+> MNRV verbindt digitale strategie, operations, design, development en toegepaste AI. Het aanbod omvat websites, apps, e-commerce, AI-agenten, maatwerksoftware en automatisering.
+
+Bron: ${siteUrl}/assets/mnrv.html
+
+## Identiteit
+
+- Naam: MNRV.
+- Publieke naam: MNRV Development by Dave Vera.
+- Contactpersoon: Dave Vera.
+- Website: ${siteUrl}/.
+- Taal van de website en diensteninformatie: Nederlands.
+- Motto: Less to worry about. More to celebrate.
+
+## Diensten
+
+${services.map((service) => `- [${service.navTitle}](${siteUrl}/diensten/${service.slug}/index.md): ${service.card}`).join('\n')}
+
+## Website en portfolio
+
+De [startpagina](${siteUrl}/) heeft een interactieve retro-omgeving. De [moderne site](${siteUrl}/assets/mnrv.html) en het [dienstenoverzicht](${siteUrl}/diensten/) geven direct toegang tot de bedrijfs- en diensteninformatie.
+
+Het [portfolio](${siteUrl}/portfolio.html) toont digitale projecten. De precieze bijdrage, projectstatus en eventuele resultaten moeten per project worden vastgesteld; een vermelding is geen bewijs van een specifieke prestatie of klantverklaring.
+
+## Contact
+
+- E-mail: [info@mnrv.nl](mailto:info@mnrv.nl).
+- Telefoon: [+31 6 82 45 64 10](tel:+31682456410).
+- Contact op de website: ${siteUrl}/assets/mnrv.html#contact.
+- LinkedIn: https://www.linkedin.com/in/davevera/.
+- Instagram: https://www.instagram.com/mnrv.ai/.
+
+## Projectafspraken
+
+De dienstenpagina's beschrijven het aanbod en de aanpak. Een concrete prijs, planning, beschikbaarheid, leveringsomvang of garantie wordt rechtstreeks met MNRV afgesproken.
+
+## Documenten
+
+${policyLinks()}
+`;
+}
+
+function policyLinks() {
+  return [
+    ['Privacyverklaring', 'MNRV_Privacyverklaring_12-06-2026.pdf'],
+    ['Cookieverklaring', 'MNRV_Cookieverklaring_12-06-2026.pdf'],
+    ['Algemene voorwaarden', 'MNRV_Algemene_Voorwaarden_12-06-2026.pdf'],
+    ['Verwerkersovereenkomst', 'MNRV_Verwerkersovereenkomst_12-06-2026.pdf'],
+    ['Service Level Agreement (SLA)', 'MNRV_SLA_06-2026.pdf']
+  ].map(([title, file]) => `- [${title}](${siteUrl}/assets/Documenten/${file}): PDF zoals gepubliceerd op de website.`).join('\n');
+}
+
+function hubMarkdown() {
+  return `# Diensten van MNRV
+
+> Websites, apps, AI-agenten, maatwerksoftware, workforce automation, reputatie-intelligentie, kennisinfrastructuur, e-commerce en SEO.
+
+Bron: ${siteUrl}/diensten/
+
+Een project kan meerdere disciplines combineren. Elke dienst beschrijft de doelgroep, aanpak, bouwstenen, expertise en veelgestelde vragen.
+
+${services.map((service) => `## ${service.navTitle}\n\n${service.card}\n\nVoor wie: ${service.audience}\n\n- [Volledige tekst](${siteUrl}/diensten/${service.slug}/index.md)\n- [Webpagina](${siteUrl}/diensten/${service.slug}/)`).join('\n\n')}
+
+## Werkwijze
+
+1. Proces, gebruikers, doelen, data, systemen en risico's begrijpen.
+2. De kleinste waardevolle kern bouwen en testen met echte scenario's.
+3. Architectuur, logging, documentatie en eigenaarschap overdraagbaar maken.
+
+## Contact
+
+Beschrijf het probleem, de huidige systemen en het gewenste resultaat via [info@mnrv.nl](mailto:info@mnrv.nl) of de [contactsectie](${siteUrl}/assets/mnrv.html#contact).
+`;
+}
+
+function llmsIndex() {
+  return `# MNRV
+
+> MNRV Development by Dave Vera bouwt websites, apps, e-commerceplatformen, AI-agenten, maatwerksoftware en automatisering. Deze index verwijst naar Nederlandstalige bedrijfs- en diensteninformatie op mnrv.nl.
+
+Base URL: ${siteUrl}/
+
+De Markdown-versies bevatten de inhoud zonder scripts, animaties of navigatie. Elke tekst vermeldt de oorspronkelijke webpagina als bron. De uitgebreide bundel bevat het bedrijfsprofiel, dienstenoverzicht en alle acht diensten; portfolio en juridische documenten zijn afzonderlijk gelinkt.
+
+Prijzen, beschikbaarheid, doorlooptijden en concrete projectresultaten staan niet vast op basis van deze index. Daarvoor is bevestiging door MNRV of een specifieke projectbron nodig.
+
+## Bedrijf en contact
+
+- [MNRV bedrijfsprofiel](${siteUrl}/assets/mnrv.md): Identiteit, contactgegevens, website, portfolio en documenten.
+- [Dienstenoverzicht](${siteUrl}/diensten/index.md): Alle acht diensten en de werkwijze.
+- [Contact op de website](${siteUrl}/assets/mnrv.html#contact): info@mnrv.nl en +31 6 82 45 64 10.
+
+## Diensten
+
+${services.map((service) => `- [${service.navTitle}](${siteUrl}/diensten/${service.slug}/index.md): ${service.card}`).join('\n')}
+
+## Verdieping en bronnen
+
+- [MNRV voor mens en AI](${siteUrl}/ai/index.md): Onze aanpak, publieke inventaris en uitleg over de controleerbare demonstratie.
+- [Uitgebreide tekstbundel](${siteUrl}/llms-full.txt): Bedrijfsprofiel en volledige diensteninformatie in één tekstbestand.
+- [Moderne website](${siteUrl}/assets/mnrv.html): Visuele bedrijfs- en dienstenpresentatie.
+- [Portfolio](${siteUrl}/portfolio.html): Projectpresentaties in HTML; geen zelfstandige onderbouwing van specifieke resultaatclaims.
+- [Sitemap](${siteUrl}/sitemap.xml): Canonieke webpagina's voor zoekmachines.
+- [Crawlerregels](${siteUrl}/robots.txt): Toegangsregels voor automatische crawlers.
+
+## Gepubliceerde documenten
+
+${policyLinks()}
+`;
+}
+
 await mkdir(outputDir, { recursive: true });
 await writeFile(path.join(outputDir, 'index.html'), hubPage(), 'utf8');
+await writeFile(path.join(outputDir, 'index.md'), hubMarkdown(), 'utf8');
+await writeFile(path.join(rootDir, 'assets', 'mnrv.md'), companyMarkdown(), 'utf8');
+await writeFile(path.join(rootDir, 'llms.txt'), llmsIndex(), 'utf8');
+
+const fullText = [companyMarkdown(), hubMarkdown(), ...services.map(serviceMarkdown)];
+await writeFile(path.join(rootDir, 'llms-full.txt'), `# MNRV — bedrijfsprofiel en diensten\n\n> Uitgebreide Nederlandstalige tekstbundel. Bronpagina's staan bij elk onderdeel.\n\n${fullText.map((text) => text.trim().replace(/^#/gm, '##')).join('\n\n---\n\n')}\n`, 'utf8');
 
 for (const service of services) {
   const serviceDir = path.join(outputDir, service.slug);
   await mkdir(serviceDir, { recursive: true });
   await writeFile(path.join(serviceDir, 'index.html'), servicePage(service), 'utf8');
+  await writeFile(path.join(serviceDir, 'index.md'), serviceMarkdown(service), 'utf8');
 }
 
-console.log(`Generated ${services.length + 1} service pages in ${outputDir}`);
+await generateAiShowcase({ rootDir, siteUrl, services });
+console.log(`Generated ${services.length + 1} service pages, the AI showcase, 11 Markdown documents and 2 llms files.`);

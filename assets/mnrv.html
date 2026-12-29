@@ -29,6 +29,8 @@
 <meta name="description" content="MNRV bouwt websites, apps, WordPress- en Shopify-platformen, AI-agenten en maatwerksoftware. Inclusief migratie, integraties, technische SEO en AI-vindbaarheid.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://mnrv.nl/assets/mnrv.html">
+<link rel="describedby" href="/llms.txt" type="text/plain">
+<link rel="alternate" type="text/markdown" href="https://mnrv.nl/assets/mnrv.md" title="Leesbare tekstversie">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -462,6 +464,30 @@
 
   @media (max-width: 560px) {
     .logo-marquee { max-width: 100%; }
+  }
+
+  .television-duo {
+    position: relative;
+    z-index: 2;
+    padding: clamp(24px, 4vw, 56px) clamp(16px, 4vw, 48px) 0;
+    scroll-margin-top: 24px;
+  }
+
+  .television-duo__frame {
+    width: min(100%, 1080px);
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: clamp(12px, 2vw, 24px);
+  }
+
+  .television-duo__image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .television-duo + .diensten {
+    padding-top: clamp(48px, 6vw, 88px);
   }
 
   /* DIENSTEN */
@@ -1287,6 +1313,12 @@
   </div>
 </section>
 
+<section class="television-duo" id="televisiehoofden" aria-label="De twee televisiehoofden">
+  <figure class="television-duo__frame">
+    <img class="television-duo__image" src="/assets/img/televisiehoofden.png" alt="Twee metalen robots met televisiehoofden kijken elkaar aan; de kleinste staat op een krukje." width="1672" height="941" loading="lazy" decoding="async">
+  </figure>
+</section>
+
 <!-- DIENSTEN -->
 <section class="diensten" id="diensten">
   <h2 class="section-title">Diensten</h2>
@@ -1397,6 +1429,7 @@
       <ul>
         <li><a href="/assets/mnrv.html">Home</a></li>
         <li><a href="/diensten/">Alle diensten</a></li>
+        <li><a href="/ai/">MNRV voor mens en AI</a></li>
         <li><a href="/portfolio.html">Portfolio</a></li>
         <li><a href="/assets/mnrv.html#contact">Contact</a></li>
       </ul>
