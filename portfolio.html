@@ -25,8 +25,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="MNRV Development by Dave Vera">
-  <title>Portfolio — MNRV | Websites, AI-agents & Digitale Projecten</title>
-  <meta name="description" content="Bekijk het portfolio van MNRV: websites, AI-agents, chatbots en digitale oplossingen voor Nederlandse bedrijven. Van concept tot live — resultaten die spreken.">
+  <title>Portfolio — MNRV | Full-Stack Web Architectuur &amp; AI-Projecten</title>
+  <meta name="description" content="Bekijk het portfolio van MNRV: full-stack web architectuur, autonome AI-agents, e-commerce en veilige maatwerkoplossingen voor Nederlandse organisaties.">
   <link rel="canonical" href="https://mnrv.nl/portfolio.html">
   <link rel="describedby" href="/llms.txt" type="text/plain">
   <meta name="robots" content="index, follow">
@@ -112,13 +112,75 @@
   <script src="components/cookie-banner.js" defer></script>
   <link rel="alternate" hreflang="nl" href="https://mnrv.nl/portfolio.html">
   <script src="/js/site-guard.js" defer></script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://mnrv.nl/#organization",
+      "name": "MNRV",
+      "url": "https://mnrv.nl/",
+      "logo": "https://mnrv.nl/assets/img/MNRV_LOGO.png"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://mnrv.nl/portfolio.html#webpage",
+      "url": "https://mnrv.nl/portfolio.html",
+      "name": "Portfolio — MNRV | Full-Stack Web Architectuur & AI-Projecten",
+      "inLanguage": "nl-NL",
+      "isPartOf": {
+        "@id": "https://mnrv.nl/#website"
+      },
+      "about": {
+        "@id": "https://mnrv.nl/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://mnrv.nl/portfolio.html#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://mnrv.nl/portfolio.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mnrv.nl/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Portfolio",
+          "item": "https://mnrv.nl/portfolio.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style>
 </head>
 <body>
 
-<div class="page-desktop">
+<main class="page-desktop">
+  <header class="sr-only">
+    <h1>Portfolio — MNRV Full-Stack Web Architectuur &amp; AI-Projecten</h1>
+    <nav aria-label="Diensten en navigatie">
+      <a href="/assets/mnrv.html">Moderne route</a>
+      <a href="/diensten/">Alle diensten</a>
+      <a href="/diensten/websites-apps/">Websites &amp; apps</a>
+      <a href="/diensten/agentic-ai/">Agentic AI</a>
+      <a href="/diensten/maatwerk-integraties/">Maatwerk &amp; integraties</a>
+      <a href="/diensten/ecommerce-wordpress-shopify/">E-commerce</a>
+      <a href="/diensten/seo-ai-vindbaarheid/">SEO &amp; AI-vindbaarheid</a>
+      <a href="/ai/">MNRV voor mens en AI</a>
+    </nav>
+  </header>
   <div class="page-window">
     <div class="win-titlebar">
-      <img class="win-titlebar-icon" src="assets/icons/w98_ConnectedWorld_16x16_4.png" alt="" draggable="false">
+      <img class="win-titlebar-icon" width="16" height="16" src="assets/icons/w98_ConnectedWorld_16x16_4.png" alt="" draggable="false">
       <span class="win-titlebar-title">MNRV - assets/mnrv.html</span>
       <div class="win-titlebar-buttons">
         <button class="win-titlebar-btn min-btn" type="button" title="Minimaliseren">_</button>
@@ -165,12 +227,12 @@
 
   <div class="taskbar">
     <a href="index.html?retro=1" class="start-btn clean-link" title="Terug naar bureaublad">
-      <img class="start-flag-img" src="assets/icons/w98_Windows_16x16_4.png" alt="" draggable="false">
+      <img class="start-flag-img" width="16" height="16" src="assets/icons/w98_Windows_16x16_4.png" alt="" draggable="false">
       <span>Start</span>
     </a>
     <div class="taskbar-windows flex-1">
       <button class="taskbar-window-btn active" type="button">
-        <img src="assets/icons/w98_ConnectedWorld_16x16_4.png" alt="" draggable="false">
+        <img src="assets/icons/w98_ConnectedWorld_16x16_4.png" alt="" width="16" height="16" draggable="false">
         MNRV Website
       </button>
     </div>

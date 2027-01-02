@@ -115,3 +115,17 @@ test('bestaande hoofdpagina’s bevatten geldige JSON-LD', () => {
     for (const [, json] of structuredDataBlocks) assert.doesNotThrow(() => JSON.parse(json), `${page} bevat ongeldige JSON-LD`);
   }
 });
+
+test('hoofdpaginas hebben semantische landmarks, 1 H1, interne dienstenlinks en uitgebreide Schema.org JSON-LD', () => {
+  for (const rel of ['index.html', 'assets/mnrv.html', 'portfolio.html']) {
+    const html = read(rel);
+    assert.match(html, /<main[\s>]/i, rel + ' moet een <main> landmark hebben');
+    assert.equal(count(html, /<h1[\s>]/gi), 1, rel + ' moet precies één <h1> hebben');
+    assert.match(html, /href="\/diensten\//, rel + ' moet interne silo-links naar /diensten/ bevatten');
+    assert.match(html, /"@type":\s*"(?:Organization|BreadcrumbList|Service|CollectionPage)"/, rel + ' moet Schema.org JSON-LD bevatten');
+  }
+  const mnrv = read('assets/mnrv.html');
+  assert.match(mnrv, /"@type":\s*"OfferCatalog"/);
+  assert.match(mnrv, /"@type":\s*"BreadcrumbList"/);
+  assert.ok(mnrv.indexOf('<h1') < mnrv.indexOf('<h2'), 'H1 moet vóór eerste H2 staan op assets/mnrv.html');
+});
