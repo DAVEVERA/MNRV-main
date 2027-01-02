@@ -51,7 +51,10 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/DaveHeel.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1175,10 +1178,7 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  .hero-label { animation: fadeUp 0.6s ease both; }
-  .hero-title { animation: fadeUp 0.7s 0.1s ease both; }
-  .hero-sub { animation: fadeUp 0.7s 0.2s ease both; }
-  .hero-ctas { animation: fadeUp 0.7s 0.3s ease both; }
+  .hero-title, .hero-sub { opacity: 1; }
 
 
   .shift-text { color: var(--scroll-text-color, var(--abyss)); transition: color 0.3s ease; }
@@ -1202,18 +1202,16 @@
   }
 
 </style>
-  <link rel="stylesheet" href="../components/cookie-banner.css">
+  <link rel="stylesheet" href="../components/cookie-banner.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="../components/cookie-banner.css"></noscript>
   <script src="../components/cookie-banner.js" defer></script>
-  <!-- TrustBox script -->
-  <script type="text/javascript" src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
-  <!-- End TrustBox script -->
   <script src="/js/site-guard.js" defer></script>
 </head>
 <body>
 
 <nav>
   <a href="#" class="nav-logo" aria-label="MNRV">
-    <img src="img/MNRV_logos/seasonal/christmas_logo-transparent.webp" alt="MNRV">
+    <img src="img/MNRV_logos/seasonal/christmas_logo-transparent.webp" alt="MNRV" width="120" height="120" decoding="async">
   </a>
   <a href="#televisiehoofden" class="nav-cta">Start project</a>
 </nav>
@@ -1293,7 +1291,6 @@
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <p class="hero-label">mnrv.nl — Dave Vera</p>
       <h1 class="hero-title">Verbinden doet versnellen.</h1>
       <p class="hero-sub">
         Orkestratie van technologie. Synthese van systemen. Versnelling van resultaat.
@@ -1321,10 +1318,10 @@
     </div>
     <div class="hero-portret">
       <div class="hero-portret-wrap">
-        <img src="img/DaveHeel.webp" alt="Dave Vera" class="hero-portret-img">
-        <img src="img/PortretDaveHeel2digital.webp" alt="" class="hero-portret-digital" aria-hidden="true">
-        <img src="img/davelizard.webp" alt="" class="hero-portret-lizard" aria-hidden="true">
-        <img src="img/mutant.webp" alt="" class="hero-portret-mutant" aria-hidden="true">
+        <img src="img/DaveHeel.webp" alt="Dave Vera" class="hero-portret-img" width="2300" height="4094" fetchpriority="high" decoding="async">
+        <img src="img/PortretDaveHeel2digital.webp" alt="" class="hero-portret-digital" aria-hidden="true" width="2300" height="4094" loading="lazy" decoding="async">
+        <img src="img/davelizard.webp" alt="" class="hero-portret-lizard" aria-hidden="true" width="2300" height="4094" loading="lazy" decoding="async">
+        <img src="img/mutant.webp" alt="" class="hero-portret-mutant" aria-hidden="true" width="2300" height="4094" loading="lazy" decoding="async">
       </div>
     </div>
   </div>
@@ -1337,7 +1334,7 @@
       src="/components/david-en-marleen/index.html"
       title="MNRV interactieve intake met David en Marleen"
       allow="autoplay; microphone; accelerometer; gyroscope"
-      loading="eager"
+      loading="lazy"
     ></iframe>
   </div>
 </section>
@@ -1649,5 +1646,32 @@ initSocialFlyout();
 })();
 </script>
 
+
+<script>
+(() => {
+  const widget = document.querySelector('.footer-trustpilot');
+  if (!widget) return;
+  let loaded = false;
+  const loadTp = () => {
+    if (loaded) return;
+    loaded = true;
+    const sc = document.createElement('script');
+    sc.src = 'https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js';
+    sc.async = true;
+    document.body.appendChild(sc);
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        loadTp();
+      }
+    }, { rootMargin: '400px 0px' });
+    io.observe(widget);
+  } else {
+    loadTp();
+  }
+})();
+</script>
 </body>
 </html>

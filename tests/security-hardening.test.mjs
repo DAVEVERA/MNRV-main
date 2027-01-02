@@ -136,3 +136,28 @@ test('Buis 3D intake endpoints enforce origin checks, rate limits, env secrets, 
   assert.match(vercelIgnore, /^components\/mnrv-intake\/\.env$/m);
   assert.match(gitIgnore, /^components\/mnrv-intake\/\.env$/m);
 });
+
+test('production performance, edge caching, and API resilience rules stay intact', async () => {
+  const [mnrvHtml, fcHtml, ttsApi, intakeApi] = await Promise.all([
+    read('assets/mnrv.html'),
+    read('freecell/FreecellJS.html'),
+    read('api/buis-tts.js'),
+    read('api/buis-intake.js'),
+  ]);
+  const config = JSON.parse(vercelRaw);
+
+  assert.match(mnrvHtml, /rel="preload"[^>]+href="img\/DaveHeel\.webp"[^>]+fetchpriority="high"/);
+  assert.match(mnrvHtml, /class="buis-intake-frame"[\s\S]*?loading="lazy"/);
+  assert.doesNotMatch(mnrvHtml, /<p class="hero-label">/);
+  assert.equal((fcHtml.match(/gtag\('config', 'G-LTWVDY8K85'\)/g) || []).length, 1);
+  assert.equal(existsSync(new URL('assets/img/televisiehoofden.png', root)), false);
+
+  assert.match(ttsApi, /AbortSignal\.timeout/);
+  assert.match(ttsApi, /application\/json/);
+  assert.match(intakeApi, /AbortSignal\.timeout/);
+  assert.match(intakeApi, /application\/json/);
+
+  assert.ok(config.headers.some((h) => h.source === '/assets/fonts/(.*)'), 'immutable font cache rule exists');
+  assert.ok(config.headers.some((h) => h.source === '/components/david-en-marleen/(.*\\.js)'), '3D bundle edge cache rule exists');
+  assert.ok(config.headers.some((h) => h.source === '/api/(.*)'), 'API no-store cache rule exists');
+});

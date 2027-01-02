@@ -92,6 +92,11 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 403, { ok: false, error: "Origin not allowed" });
   }
 
+  const ct = String((req.headers && req.headers["content-type"]) || "").toLowerCase();
+  if (!ct.includes("application/json")) {
+    return sendJson(res, 415, { ok: false, error: "Unsupported media type" });
+  }
+
   if (!checkRateLimit(getClientIp(req))) {
     return sendJson(res, 429, { ok: false, error: "Te veel spraakverzoeken. Probeer het later opnieuw." });
   }
@@ -134,6 +139,7 @@ module.exports = async function handler(req, res) {
           "Content-Type": "application/json",
           Accept: "audio/mpeg",
         },
+        signal: AbortSignal.timeout(10000),
         body: JSON.stringify({
           text,
           model_id: MODEL_ID,
@@ -149,6 +155,7 @@ module.exports = async function handler(req, res) {
     );
 
     if (!upstream.ok) {
+      console.error("[buis-tts] upstream status:", upstream.status);
       return sendJson(res, 502, { ok: false, error: "Spraakgeneratie tijdelijk niet beschikbaar." });
     }
 
@@ -157,6 +164,7 @@ module.exports = async function handler(req, res) {
     res.setHeader("Content-Type", "audio/mpeg");
     res.setHeader("Content-Length", String(audioBuffer.length));
     res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+    res.setHeader("Vary", "Origin");
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.end(audioBuffer);
   } catch {

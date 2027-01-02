@@ -110,6 +110,11 @@ module.exports = async function handler(req, res) {
     return sendJson(res, 403, { ok: false, error: "Origin not allowed" });
   }
 
+  const ct = String((req.headers && req.headers["content-type"]) || "").toLowerCase();
+  if (!ct.includes("application/json")) {
+    return sendJson(res, 415, { ok: false, error: "Unsupported media type" });
+  }
+
   if (!checkRateLimit(getClientIp(req))) {
     return sendJson(res, 429, {
       ok: false,
@@ -182,6 +187,7 @@ module.exports = async function handler(req, res) {
         Authorization: `Bearer ${resendKey}`,
         "Content-Type": "application/json",
       },
+      signal: AbortSignal.timeout(10000),
       body: JSON.stringify({
         from: FROM_EMAIL,
         to: [TARGET_EMAIL],
@@ -193,6 +199,7 @@ module.exports = async function handler(req, res) {
     });
 
     if (!upstream.ok) {
+      console.error("[buis-intake] upstream status:", upstream.status);
       return sendJson(res, 502, {
         ok: false,
         error: "Versturen lukt nu niet. Mail gerust direct naar info@mnrv.nl.",
